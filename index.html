@@ -3,161 +3,504 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SRI VISHNU PRIYA FINANCE - Official Master</title>
+    <title>SRI VISHNU PRIYA FINANCE - Official Portal</title>
     <style>
-        :root { --primary: #002244; --secondary: #28a745; --bg: #f4f7f9; --danger: #d32f2f; }
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); margin: 0; padding: 0; }
-        header { background: var(--primary); color: white; padding: 18px; text-align: center; font-size: 1.4rem; font-weight: bold; position: sticky; top:0; z-index:1000; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
-        .container { padding: 10px; max-width: 1200px; margin: auto; }
-        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+        :root { 
+            --primary: #0a2540; --secondary: #00c853; --secondary-hover: #009624; --bg: #f0f4f8; 
+            --danger: #e53e3e; --sidebar: #061626; --text-dark: #0f172a; --text-light: #475569;
+            --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+        }
         
-        input, select, textarea { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; box-sizing: border-box; }
-        button { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; margin-top: 5px; transition: 0.3s; }
-        button:active { transform: scale(0.98); }
+        body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; background: var(--bg); color: var(--text-dark); overflow-x: hidden; transition: background 0.5s ease; font-weight: 500; }
+        body.login-active { background: linear-gradient(135deg, #0a2540 0%, #175d96 100%); min-height: 100vh; display: flex; flex-direction: column; }
+        body.login-active header { background: rgba(10, 37, 64, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1); box-shadow: none; }
+        
+        header { background: var(--primary); color: white; padding: 20px; text-align: center; font-size: 1.6rem; font-weight: 800; letter-spacing: 1px; position: sticky; top:0; z-index:1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; justify-content: center; align-items: center; }
+        
+        .login-container { display: flex; align-items: center; justify-content: center; flex-grow: 1; padding: 20px; }
+        .login-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(15px); padding: 40px 30px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); width: 100%; max-width: 400px; border: 1px solid rgba(255,255,255,0.2); text-align: center; }
+        .login-card h3 { color: var(--primary); font-size: 26px; margin-top: 0; margin-bottom: 25px; font-weight: 800; }
+
+        input, select, textarea { width: 100%; padding: 14px 16px; margin: 10px 0; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--text-dark); font-family: inherit; background: #fff; transition: all 0.3s ease; box-sizing: border-box;}
+        input::placeholder, textarea::placeholder { color: #94a3b8; font-weight: 500; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--secondary); box-shadow: 0 0 0 4px rgba(0, 200, 83, 0.15); transform: translateY(-1px); }
+        
+        button { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: 700; letter-spacing: 0.5px; margin-top: 10px; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-transform: uppercase; }
+        button:hover { transform: translateY(-3px); box-shadow: 0 7px 14px rgba(0,0,0,0.15); }
+        button:active { transform: translateY(0); }
         .btn-green { background: var(--secondary); }
+        .btn-green:hover { background: var(--secondary-hover); }
         .btn-red { background: var(--danger); }
+        .btn-blue { background: #3b82f6; }
+        .btn-print { background: #475569; width: auto; padding: 10px 20px;}
         
-        .nav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-        .nav-item { background: white; padding: 15px; border-radius: 12px; text-align: center; border: 2px solid var(--primary); color: var(--primary); font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 85px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); font-size: 13px; }
+        .dashboard-layout { display: flex; min-height: calc(100vh - 72px); }
+        .sidebar { width: 270px; background: var(--sidebar); color: #a0aec0; flex-shrink: 0; display: flex; flex-direction: column; overflow-y: auto; box-shadow: 4px 0 15px rgba(0,0,0,0.05); z-index: 10; padding: 15px 10px; }
+        .sidebar-header { padding: 10px 15px 20px 15px; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 15px; text-align: center; }
+        .nav-item { padding: 14px 18px; margin: 4px 8px; cursor: pointer; border-radius: 10px; font-size: 15px; font-weight: 600; transition: all 0.3s ease; display: flex; align-items: center; gap: 12px; }
+        .nav-item:hover { background: rgba(255,255,255,0.08); color: white; transform: translateX(4px); }
+        .nav-item.active { background: var(--secondary); color: white; box-shadow: 0 4px 12px rgba(0, 200, 83, 0.3); font-weight: 700; }
         
-        .hidden { display: none; }
-        .report-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 11px; background: white; }
-        .report-table th, .report-table td { border: 1px solid #ddd; padding: 10px; text-align: left; vertical-align: top; }
-        .report-table th { background: #e9ecef; color: var(--primary); font-weight: bold; }
-        .img-preview { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; border: 2px solid #ddd; margin: 2px; cursor: pointer; }
-        .summary-box { background: #e3f2fd; padding: 15px; border-radius: 12px; margin-bottom: 15px; font-weight: bold; text-align: center; font-size: 15px; color: #003366; border: 1px solid #b3d7ff; }
+        .main-content { flex-grow: 1; padding: 30px; overflow-y: auto; width: calc(100% - 270px); box-sizing: border-box; }
+        .sub-section { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card { background: white; padding: 25px; border-radius: 16px; box-shadow: var(--card-shadow); margin-bottom: 25px; border: 1px solid rgba(0,0,0,0.02); }
+        .card h4 { margin-top: 0; color: var(--primary); font-size: 22px; font-weight: 800; border-bottom: 3px solid var(--bg); padding-bottom: 15px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; text-transform: uppercase;}
         
-        @media print { .no-print { display: none !important; } .card { box-shadow: none !important; border: 1px solid #ddd; } }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: white; padding: 20px; border-radius: 16px; box-shadow: var(--card-shadow); text-align: center; border-bottom: 5px solid var(--secondary); transition: transform 0.3s ease; cursor: default; }
+        .stat-card.clickable { cursor: pointer; }
+        .stat-card.clickable:hover { transform: translateY(-5px); box-shadow: 0 15px 30px -5px rgba(0,0,0,0.15); }
+        .stat-card h3 { margin: 0 0 5px 0; font-size: 32px; color: var(--primary); font-weight: 800; }
+        .stat-card p { margin: 0; color: var(--text-light); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;}
+
+        .hidden { display: none !important; }
+        
+        .report-table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; box-shadow: 0 4px 10px rgba(0,0,0,0.04); border-radius: 10px; overflow: hidden; }
+        .report-table th, .report-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 15px; text-align: left; vertical-align: middle; }
+        .report-table th { background: var(--primary); color: white; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 0.5px; }
+        .report-table td { font-size: 14px; font-weight: 600; color: var(--text-dark); } 
+        .report-table tr:hover { background-color: #f8fafc; }
+        
+        .img-preview { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 2px solid #cbd5e1; margin: 2px; cursor: pointer; transition: transform 0.2s; }
+        .img-preview:hover { transform: scale(3.5); border-color: var(--secondary); box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 100; position: relative;}
+        
+        .summary-box { background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 100%); padding: 22px; border-radius: 12px; margin-bottom: 20px; font-weight: 700; text-align: center; font-size: 18px; color: #1e3a8a; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #93c5fd; }
+        
+        .id-card-wrapper { border: none; border-radius: 16px; padding: 20px; max-width: 360px; margin: 20px auto; text-align: center; background-color: #ffffff; box-shadow: 0 15px 35px rgba(0,0,0,0.15); position: relative; overflow: hidden; }
+        .company-logo-main { width: 85%; max-height: 100px; object-fit: contain; margin: 0 auto 20px auto; display: block; position:relative; z-index:2;}
+        .id-photo { width: 140px; height: 170px; object-fit: cover; border: 4px solid var(--primary); border-radius: 12px; margin-bottom: 20px; background: #f8f9fa; position:relative; z-index:2; box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+        .id-details { text-align: left; font-size: 15px; line-height: 2; color: #0f172a; background: rgba(255,255,255,0.85); backdrop-filter: blur(5px); padding: 20px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.05); position:relative; z-index:2; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.02);}
+        .id-details::before { content: ""; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px; background-image: var(--logo-url); background-size: contain; background-position: center; background-repeat: no-repeat; opacity: 0.12; z-index: -1; }
+        .id-details strong { color: var(--primary); display: inline-block; width: 110px; font-weight: 800; position:relative; z-index:1; }
+        .id-details span { position:relative; z-index:1; font-weight: 700; color: #1e293b;}
+        .status-badge { display: inline-block; padding: 8px 25px; border-radius: 30px; font-weight: 800; margin-top: 20px; font-size: 15px; letter-spacing: 1px; position:relative; z-index:2; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .status-active { background: linear-gradient(135deg, #00c853, #009624); color: white; border: none; }
+        .status-inactive { background: linear-gradient(135deg, #e53e3e, #c53030); color: white; border: none; }
+        
+        .form-label { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 5px; display: block; text-transform: uppercase; letter-spacing: 0.5px;}
+        .global-month-bar { background: var(--primary); color: white; padding: 10px 20px; display: flex; justify-content: flex-end; align-items: center; gap: 15px; border-bottom: 3px solid var(--secondary); }
+        .global-month-bar input { width: auto; margin: 0; padding: 6px 12px; background: rgba(255,255,255,0.9); border: none; color: var(--primary); border-radius: 6px;}
+
+        @media (max-width: 768px) {
+            .dashboard-layout { flex-direction: column; }
+            .sidebar { width: 100%; flex-direction: row; overflow-x: auto; white-space: nowrap; padding: 10px; border-bottom: 1px solid rgba(0,0,0,0.1); }
+            .sidebar-header { display: none; }
+            .nav-item { margin: 0 5px; padding: 10px 15px; font-size: 14px; }
+            .nav-item:hover, .nav-item.active { transform: translateY(-2px); }
+            .main-content { width: 100%; padding: 15px; }
+            .login-card { padding: 30px 20px; }
+            .global-month-bar { justify-content: center; }
+        }
+
+        @media print { 
+            .no-print, header, .sidebar, .global-month-bar, button, input, select, textarea { display: none !important; } 
+            .card, .main-content { box-shadow: none !important; border: none !important; padding: 0 !important; width: 100% !important; background: white !important;}
+            .sub-section { display: block !important; }
+            body { background: white; }
+            .id-card-wrapper { border: 2px solid #000 !important; box-shadow: none !important; }
+        }
     </style>
 </head>
-<body>
+<body class="login-active">
 
 <header>SRI VISHNU PRIYA FINANCE</header>
 
-<div class="container">
-    <div id="login-section" class="card no-print">
-        <h3 style="text-align: center; color: var(--primary);">Secure Access</h3>
-        <input type="text" id="l-id" placeholder="User ID">
-        <input type="password" id="l-pass" placeholder="Password">
-        <button id="login-btn">LOGIN</button>
+<div class="login-container" id="main-login-wrap">
+    <div class="login-card no-print">
+        <h3>Secure Login</h3>
+        <input type="text" id="l-id" placeholder="Enter User ID">
+        <input type="password" id="l-pass" placeholder="Enter Password" onkeypress="if(event.key === 'Enter') window.handleLogin()">
+        <button id="login-btn" onclick="window.handleLogin()">LOGIN SECURELY</button>
+    </div>
+</div>
+
+<div id="admin-dashboard" class="hidden dashboard-layout">
+    <div class="sidebar no-print">
+        <div class="sidebar-header">
+            <h3 style="margin:0; color:white; font-size:18px; font-weight:800;">ADMIN PANEL</h3>
+            <div style="font-size:13px; color:var(--secondary); margin-top:5px; font-weight:700;">● SYSTEM ONLINE</div>
+        </div>
+        <div class="nav-item active" onclick="window.showSub('a-home', this)">📊 Dashboard Home</div>
+        <div class="nav-item" onclick="window.showSub('a-view-emp', this)">👨‍💻 View Emp Dashboard</div>
+        <div class="nav-item" onclick="window.showSub('a-branch-mgmt', this)">🏢 Branch Mgmt 🔒</div>
+        <div class="nav-item" onclick="window.showSub('a-reg', this)">👥 Emp Register 🔒</div>
+        <div class="nav-item" onclick="window.showSub('a-identity', this)">🪪 Emp Identity</div>
+        <div class="nav-item" onclick="window.showSub('a-settings', this)">⚙️ App Settings 🔒</div>
+        <div class="nav-item" onclick="window.showSub('a-assign', this)">📋 Assign Accounts</div>
+        <div class="nav-item" onclick="window.showSub('a-visit-stat', this)">📍 Assign Status</div>
+        <div class="nav-item" onclick="window.showSub('a-emp-rep', this)">🔍 Visit Search</div>
+        <div class="nav-item" onclick="window.showSub('a-branch', this)">📈 Branch Report</div>
+        <div class="nav-item" onclick="window.showSub('a-month-rep', this)">📅 Monthly Report</div>
+        <div class="nav-item" onclick="window.showSub('a-att', this)">⏱️ Attendance Log</div>
+        <div class="nav-item" onclick="window.showSub('a-security', this)">🔐 Admin Security</div>
+        <div class="nav-item" style="color:#ff6b6b; margin-top:auto;" onclick="location.reload()">🚪 Secure Logout</div>
     </div>
 
-    <div id="admin-dashboard" class="hidden">
-        <div class="nav-grid no-print">
-            <div class="nav-item" onclick="showSub('a-reg')">Emp Register / Edit</div>
-            <div class="nav-item" onclick="showSub('a-assign')">Assign Accounts</div>
-            <div class="nav-item" onclick="showSub('a-emp-rep')">Employee Detailed Search</div>
-            <div class="nav-item" onclick="showSub('a-branch')">Branch Report (Month)</div>
-            <div class="nav-item" onclick="showSub('a-month-rep')">Monthly Report (Emp)</div>
-            <div class="nav-item" onclick="showSub('a-att')">Attendance Log</div>
+    <div class="main-content">
+        <div id="a-lock-screen" class="sub-section card hidden" style="max-width:400px; margin: 50px auto; text-align:center;">
+            <h4 style="color:var(--danger); justify-content:center; border:none; padding:0;">🔒 SECURITY LOCK</h4>
+            <p style="color:var(--text-light); font-weight:600; margin-bottom:20px;">This section is protected. Enter lock password to access.</p>
+            <input type="password" id="sec-lock-input" placeholder="Enter Lock Password" onkeypress="if(event.key === 'Enter') window.unlockSecurity()">
+            <button class="btn-green" onclick="window.unlockSecurity()">UNLOCK SECTION</button>
         </div>
 
-        <div id="a-branch" class="sub-section card hidden">
-            <h4>Branch Monthly Performance (%)</h4>
-            <div class="no-print">
-                <input type="text" id="b-search-input" placeholder="Enter Branch Name">
-                <input type="month" id="b-month-val">
-                <button id="b-search-btn">Get Performance Report</button>
+        <div id="a-home" class="sub-section">
+            <h4>📊 ADMIN OVERVIEW</h4>
+            <div class="stats-grid">
+                <div class="stat-card"><h3 id="stat-tot-emp">0</h3><p>Active Employees</p></div>
+                <div class="stat-card"><h3 id="stat-tot-assign">0</h3><p>Total Assigned (All time)</p></div>
+                <div class="stat-card" style="border-bottom-color: var(--secondary);"><h3 id="stat-tot-comp" style="color: var(--secondary);">0</h3><p>Total Completed (All time)</p></div>
             </div>
-            <div id="b-results" style="overflow-x:auto; margin-top:15px;"></div>
-            <button class="no-print" style="background:#546e7a; margin-top:10px;" onclick="window.print()">Print Branch Report</button>
         </div>
 
-        <div id="a-month-rep" class="sub-section card hidden">
-            <h4>Employee Monthly Report</h4>
-            <div class="no-print">
-                <input type="text" id="m-branch-input" placeholder="Enter Branch to find Emps">
-                <button id="m-search-emps">Search Branch Emps</button>
-                <div id="m-selection-box" class="hidden">
-                    <select id="m-emp-sel"></select>
-                    <input type="month" id="m-mo-input">
-                    <button id="m-final-btn" class="btn-green">Get Detailed Report</button>
+        <div id="a-view-emp" class="sub-section card hidden">
+            <h4>👨‍💻 VIEW EMPLOYEE DASHBOARD</h4>
+            <p style="color:var(--text-light); font-size:14px; font-weight:600; margin-top:-10px; margin-bottom:20px;">Select an employee to view their exact dashboard and reports right here.</p>
+            <div style="display:flex; gap:15px; flex-wrap:wrap;">
+                <select id="imp-br-sel" onchange="window.loadImpEmps()" style="flex:1;"><option value="">1. Select Branch</option></select>
+                <select id="imp-em-sel" style="flex:1;"><option value="">2. Select Employee</option></select>
+                <input type="month" id="imp-mo-sel" style="flex:1;">
+            </div>
+            <button class="btn-blue" onclick="window.viewAdminEmpDash()" style="margin-top:20px; height:50px; font-size:18px;">👁️ LOAD DASHBOARD DATA</button>
+            
+            <div id="admin-emp-dash-view-content" class="hidden" style="margin-top: 30px; border-top: 3px solid #cbd5e1; padding-top: 20px;">
+            </div>
+        </div>
+
+        <div id="a-assign" class="sub-section card hidden">
+            <h4>📋 ASSIGN HP NUMBERS & AMOUNTS</h4>
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:15px;">
+                <div><label class="form-label">Branch</label><select id="as-branch-sel" onchange="window.loadAssignEmps()"><option value="">Select Branch</option></select></div>
+                <div><label class="form-label">Employee</label><select id="as-emp-sel"><option value="">Select Employee</option></select></div>
+                <div><label class="form-label">Month</label><input type="month" id="as-month-sel"></div>
+            </div>
+            
+            <label class="form-label" style="margin-top:20px;">Select Account Type to Assign</label>
+            <select id="as-type-sel" onchange="window.toggleAssignType()" style="border:2px solid var(--primary);">
+                <option value="Regular">Only Regular Accounts</option>
+                <option value="Matured">Only MATURED Accounts</option>
+                <option value="Both">Both (Regular & MATURED)</option>
+            </select>
+
+            <div style="background:#f8fafc; padding:20px; border-radius:12px; border:2px solid #e2e8f0; margin-top:20px;">
+                <div id="as-reg-block">
+                    <h5 style="color:var(--primary); margin:0 0 10px 0; font-size:16px;">🟢 REGULAR ACCOUNTS</h5>
+                    <textarea id="as-reg-hp" placeholder="Enter Regular HP Numbers (Comma Separated)" rows="3"></textarea>
+                    <div style="margin-top:10px;"><label class="form-label">Total Regular Target Amount (₹)</label><input type="number" id="as-reg-amt" placeholder="Enter Amount"></div>
+                </div>
+
+                <div id="as-mat-block" class="hidden" style="margin-top:25px; border-top:2px dashed #cbd5e1; padding-top:20px;">
+                    <h5 style="color:#d97706; margin:0 0 10px 0; font-size:16px;">🟠 MATURED ACCOUNTS</h5>
+                    <textarea id="as-mat-hp" placeholder="Enter MATURED HP Numbers (Comma Separated)" rows="3"></textarea>
+                    <div style="margin-top:10px;"><label class="form-label">Total Matured Target Amount (₹)</label><input type="number" id="as-mat-amt" placeholder="Enter Amount"></div>
                 </div>
             </div>
-            <div id="m-summary" class="summary-box hidden"></div>
-            <div style="overflow-x:auto;"><table class="report-table"><thead><tr><th>Date</th><th>Customer</th><th>HP</th><th>Status</th><th>Amt</th></tr></thead><tbody id="m-table-body"></tbody></table></div>
+            <button class="btn-green" onclick="window.assignAccounts()" style="margin-top:25px; height:50px; font-size:18px;">✅ SAVE ASSIGNMENTS</button>
         </div>
 
-        <div id="a-emp-rep" class="sub-section card hidden">
-            <h4>Employee Detailed Visit Search</h4>
-            <div class="no-print"><input type="text" id="a-search-val" placeholder="Emp Name or ID"><button id="a-search-btn">Search Details</button></div>
-            <div style="overflow-x:auto;">
-                <table class="report-table">
-                    <thead><tr><th>Date/Time</th><th>Customer/HP</th><th>Vill</th><th>Amt/Stat</th><th>Extra Info</th><th>Location</th><th>Photos</th></tr></thead>
-                    <tbody id="a-emp-rep-body"></tbody>
-                </table>
+        <div id="a-settings" class="sub-section card hidden">
+            <h4>⚙️ APP SETTINGS</h4>
+            <div class="summary-box">
+                <label class="form-label" style="text-align:left;">Upload Company Logo (For ID Cards & Watermarks):</label>
+                <input type="file" id="admin-logo-upload" accept="image/*" style="background:white;">
+                <button class="btn-green" id="btn-upload-logo" onclick="window.uploadAdminLogo()">Save New Logo</button>
             </div>
         </div>
 
-        <div id="a-att" class="sub-section card hidden">
-            <h4>Attendance - Performance Log</h4>
-            <div style="overflow-x:auto;">
-                <table class="report-table">
-                    <thead><tr><th>Name</th><th>ID</th><th>Branch</th><th>Aadhar</th><th>Work Days</th></tr></thead>
-                    <tbody id="att-body"></tbody>
-                </table>
+        <div id="a-security" class="sub-section card hidden">
+            <h4>🔐 ADMIN SECURITY & PASSWORDS</h4>
+            <div style="background:#f8fafc; padding:20px; border-radius:12px; border:2px solid #e2e8f0; margin-bottom:25px;">
+                <h5 style="margin-top:0; color:var(--primary); font-size:18px; font-weight:800;">Change Admin Login Details</h5>
+                <label class="form-label">Old Login Password</label><input type="password" id="sec-old-pass" placeholder="Enter Current Password">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-top:10px;">
+                    <div><label class="form-label">New Admin ID</label><input type="text" id="sec-new-id" placeholder="New ID"></div>
+                    <div><label class="form-label">New Admin Password</label><input type="password" id="sec-new-pass" placeholder="New Password"></div>
+                </div>
+                <button class="btn-green" onclick="window.updateAdminCreds()" style="margin-top:15px;">UPDATE CREDENTIALS</button>
+            </div>
+            <div style="background:#fff1f2; padding:20px; border-radius:12px; border:2px solid #fecaca;">
+                <h5 style="margin-top:0; color:var(--danger); font-size:18px; font-weight:800;">Change Options Lock Password</h5>
+                <label class="form-label">Old Lock Password</label><input type="password" id="sec-old-lock" placeholder="Enter Current Lock Password">
+                <label class="form-label" style="margin-top:10px;">New Lock Password</label><input type="password" id="sec-new-lock" placeholder="Enter New Lock Password">
+                <button class="btn-red" onclick="window.updateLockPass()" style="margin-top:15px;">UPDATE LOCK PASSWORD</button>
+            </div>
+        </div>
+
+        <div id="a-identity" class="sub-section card hidden">
+            <h4>🪪 EMPLOYEES IDENTITY & STATUS</h4>
+            <div class="no-print" style="display:flex; gap:10px;">
+                <input type="text" id="i-search-val" placeholder="Enter ID or Name" style="margin:0;">
+                <button class="btn-green" onclick="window.searchIdentity()" style="margin:0; width:150px;">SEARCH</button>
+            </div>
+            <div id="identity-result-area" class="hidden" style="margin-top: 20px;">
+                <div id="admin-id-card-view"></div>
+                <div class="summary-box no-print" style="margin-top: 20px; text-align: left;">
+                    <h5 style="margin:0 0 15px 0; color:var(--primary); font-size:18px;">UPDATE EMPLOYEE STATUS</h5>
+                    <input type="hidden" id="i-emp-id">
+                    <select id="i-emp-status" style="font-weight:700;"><option value="Active">🟢 ACTIVE</option><option value="Inactive">🔴 INACTIVE</option></select>
+                    <button class="btn-red" onclick="window.updateEmpStatus()">UPDATE STATUS</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="a-visit-stat" class="sub-section card hidden">
+            <h4>📍 ASSIGNMENT VISIT STATUS</h4>
+            <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap;">
+                <select id="stat-br-sel" onchange="window.loadStatEmps()" style="flex:1; margin:0;"><option value="">Select Branch</option></select>
+                <select id="stat-em-sel" style="flex:1; margin:0;"><option value="">Select Employee</option></select>
+                <input type="month" id="stat-month-val" style="flex:1; margin:0;">
+                <button class="btn-green" onclick="window.checkVisitStatus()" style="margin:0; width:auto; padding:0 20px;">SEARCH</button>
+            </div>
+            <div id="stat-summary-box" class="summary-box hidden" style="margin-top:20px;"></div>
+            <div style="overflow-x:auto;"><table class="report-table"><thead><tr><th>HP Number</th><th>Customer Name</th><th>Status</th><th>Visit Date</th></tr></thead><tbody id="stat-table-body"></tbody></table></div>
+        </div>
+
+        <div id="a-branch-mgmt" class="sub-section card hidden">
+            <h4>🏢 BRANCH MANAGEMENT</h4>
+            <label class="form-label">Add New Branch</label>
+            <input type="text" id="new-branch-name" placeholder="Enter New Branch Name">
+            <button class="btn-green" onclick="window.addBranch()">ADD BRANCH</button>
+            <div style="margin-top:30px;">
+                <h5 style="margin-top:0; color:var(--primary); font-size:18px; font-weight:800;">EXISTING BRANCHES</h5>
+                <div id="branch-display-list" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:15px; margin-top:15px;"></div>
             </div>
         </div>
 
         <div id="a-reg" class="sub-section card hidden">
-            <h4>Emp Registration (Unique ID & Aadhar)</h4>
-            <div class="no-print">
-                <input type="hidden" id="edit-idx" value="-1">
-                <input type="text" id="r-name" placeholder="Full Name"><input type="text" id="r-init-id" placeholder="Create ID (e.g. 501)"><input type="number" id="r-aadhar" placeholder="12 Digit Aadhar Number"><input type="text" id="r-branch" placeholder="Branch Name"><input type="password" id="r-pass" placeholder="Password">
-                <button class="btn-green" id="save-emp-btn">Save Employee</button>
+            <h4>👥 EMPLOYEE REGISTRATION / EDIT</h4>
+            <p id="edit-mode-label" style="color:var(--danger); font-weight:800; display:none; background:#fee2e2; padding:15px; border-radius:8px;">⚠️ EDITING MODE ACTIVE</p>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                <div><label class="form-label">Full Name</label><input type="text" id="r-name" placeholder="Employee Name"></div>
+                <div><label class="form-label">Father's Name</label><input type="text" id="r-father" placeholder="Father's Name"></div>
+                <div><label class="form-label">Employee ID</label><input type="text" id="r-init-id" placeholder="e.g. 501"></div>
+                <div><label class="form-label">Designation</label><input type="text" id="r-designation" placeholder="e.g. Collection Agent"></div>
+                <div><label class="form-label">Mobile Number</label><input type="number" id="r-mobile" placeholder="Mobile"></div>
+                <div><label class="form-label">Aadhar Number</label><input type="number" id="r-aadhar" placeholder="12 Digits"></div>
             </div>
-            <table class="report-table"><thead><tr><th>ID</th><th>Name</th><th>Branch</th><th>Aadhar</th><th>Action</th></tr></thead><tbody id="a-reg-list"></tbody></table>
+            <label class="form-label" style="margin-top:15px;">Village / Town</label><input type="text" id="r-vill" placeholder="Location">
+            <label class="form-label" style="margin-top:15px;">Full Address</label><textarea id="r-address" placeholder="Complete Address" rows="2"></textarea>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-top:15px;">
+                <div><label class="form-label">Joining Date</label><input type="date" id="r-join"></div>
+                <div><label class="form-label">Branch</label><select id="r-branch-select"><option value="">Select Branch</option></select></div>
+            </div>
+            <label class="form-label" style="margin-top:15px;">Login Password</label><input type="password" id="r-pass" placeholder="Set Password">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-top:20px; background:#f8fafc; padding:20px; border-radius:12px; border:2px dashed #cbd5e1;">
+                <div><label class="form-label">ID Proof (Aadhar/PAN)</label><input type="file" id="r-id-proof" accept="image/*" style="border:none; padding:10px 0;"></div>
+                <div><label class="form-label">Passport Size Photo</label><input type="file" id="r-photo" accept="image/*" style="border:none; padding:10px 0;"></div>
+            </div>
+            <button class="btn-green" id="save-emp-btn" style="margin-top:25px;" onclick="window.saveEmployee()">SAVE EMPLOYEE</button>
+            <button id="cancel-edit-btn" class="btn-red hidden" onclick="window.cancelEdit()">CANCEL EDIT</button>
+            <div style="overflow-x:auto; margin-top:30px;"><table class="report-table"><thead><tr><th>ID</th><th>Name</th><th>Mobile</th><th>Status</th><th>Action</th></tr></thead><tbody id="a-reg-list"></tbody></table></div>
         </div>
 
-        <div id="a-assign" class="sub-section card hidden">
-            <h4>Assign HP Numbers</h4>
-            <select id="as-emp-sel"></select><textarea id="as-hp-list" placeholder="Numbers separated by comma"></textarea><button class="btn-green" id="as-btn">Assign Now</button>
+        <div id="a-emp-rep" class="sub-section card hidden">
+            <h4>🔍 EMPLOYEE DETAILED SEARCH</h4>
+            <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap;">
+                <select id="a-rep-branch-sel" onchange="window.loadSearchEmps()" style="flex:1; margin:0;"><option value="">Select Branch</option></select>
+                <select id="a-rep-emp-sel" style="flex:1; margin:0;"><option value="">All Employees</option></select>
+                <input type="month" id="a-rep-month" style="flex:1; margin:0;">
+                <button id="a-search-btn" class="btn-green" onclick="window.renderAdminEmpReport()" style="margin:0; width:auto; padding:0 20px;">SEARCH</button>
+            </div>
+            <button onclick="window.print()" class="btn-print no-print">PRINT REPORT</button>
+            <div style="overflow-x:auto;"><table class="report-table"><thead><tr><th>Date/Time</th><th>Customer/HP</th><th>Amt/Stat</th><th>Reason/Details</th><th>Loc</th><th>Photos/Receipt</th></tr></thead><tbody id="a-emp-rep-body"></tbody></table></div>
         </div>
 
-        <button class="btn-red no-print" onclick="location.reload()">LOGOUT</button>
+        <div id="a-branch" class="sub-section card hidden">
+            <h4>📈 BRANCH MONTHLY PERFORMANCE</h4>
+            <div class="no-print" style="display:flex; gap:10px;">
+                <select id="b-search-select" style="flex:1; margin:0;"><option value="">Select Branch</option></select>
+                <input type="month" id="b-month-val" style="flex:1; margin:0;">
+                <button class="btn-green" onclick="window.renderBranchReport()" style="margin:0; width:auto; padding:0 20px;">GET REPORT</button>
+            </div>
+            <button onclick="window.print()" class="btn-print no-print">PRINT REPORT</button>
+            <div id="b-results" style="overflow-x:auto; margin-top:20px;"></div>
+        </div>
+
+        <div id="a-month-rep" class="sub-section card hidden">
+            <h4>📅 EMPLOYEE MONTHLY REPORT</h4>
+            <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap;">
+                <select id="m-branch-select" onchange="window.loadMonthlyEmps()" style="flex:1; margin:0;"><option value="">Select Branch</option></select>
+                <select id="m-emp-sel" style="flex:1; margin:0;"><option value="">Select Employee</option></select>
+                <input type="month" id="m-mo-input" style="flex:1; margin:0;">
+                <button class="btn-green" onclick="window.renderMonthlyReport()" style="margin:0; width:auto; padding:0 20px;">GET REPORT</button>
+            </div>
+            <button onclick="window.print()" class="btn-print no-print">PRINT REPORT</button>
+            <div id="m-summary" class="summary-box hidden" style="margin-top:20px;"></div>
+            <div style="overflow-x:auto;"><table class="report-table"><thead><tr><th>Date/Time</th><th>Customer/HP</th><th>Status</th><th>Type/Reason/Amt</th><th>Receipt Photo</th></tr></thead><tbody id="m-table-body"></tbody></table></div>
+        </div>
+
+        <div id="a-att" class="sub-section card hidden">
+            <h4>⏱️ ATTENDANCE LOG</h4>
+            <div class="no-print" style="display:flex; gap:10px;">
+                <select id="att-branch-sel" style="flex:1; margin:0;"><option value="">Select Branch</option></select>
+                <input type="month" id="att-month" style="flex:1; margin:0;">
+                <button class="btn-green" onclick="window.renderAttendance()" style="margin:0; width:auto; padding:0 20px;">SEARCH</button>
+            </div>
+            <button onclick="window.print()" class="btn-print no-print">PRINT LOG</button>
+            <div style="overflow-x:auto;"><table class="report-table"><thead><tr><th>Name</th><th>ID</th><th>Branch</th><th>Work Days</th></tr></thead><tbody id="att-body"></tbody></table></div>
+        </div>
+    </div>
+</div>
+
+<div id="employee-dashboard" class="hidden dashboard-layout">
+    <div class="sidebar no-print">
+        <div class="sidebar-header">
+            <h3 id="e-name-tag" style="margin:0; color:var(--secondary); font-size:18px; font-weight:800; text-transform:uppercase;"></h3>
+            <div id="emp-status-warning" style="font-size:13px; color:var(--danger); margin-top:5px; font-weight:700;"></div>
+        </div>
+        <div class="nav-item active" onclick="window.showSub('e-home', this)">📊 My Dashboard</div>
+        <div class="nav-item" onclick="window.showSub('e-idcard', this)">🪪 Digital ID Card</div>
+        <div class="nav-item" id="nav-e-visit" onclick="window.showSub('e-visit', this)">🤝 Customer Visit</div>
+        <div class="nav-item" onclick="window.showSub('e-reminders', this)">📅 My Reminders</div>
+        <div class="nav-item" onclick="window.showSub('e-target', this)">🎯 Target Completed</div>
+        <div class="nav-item" onclick="window.showSub('e-report', this)">📋 My Report</div>
+        <div class="nav-item" style="color:#ff6b6b; margin-top:auto;" onclick="location.reload()">🚪 Logout</div>
     </div>
 
-    <div id="employee-dashboard" class="hidden">
-        <h4 id="e-name-tag" style="text-align: center; color: var(--primary);"></h4>
-        <div class="nav-grid no-print">
-            <div class="nav-item" onclick="showSub('e-visit')">Customer Visit</div>
-            <div class="nav-item" onclick="showSub('e-target')">Target Completed</div>
-            <div class="nav-item" onclick="showSub('e-report')">My Report</div>
+    <div class="main-content">
+        <div class="global-month-bar no-print">
+            <label style="font-weight:700; font-size:15px;">Dashboard Month:</label>
+            <input type="month" id="emp-dash-month-global" onchange="window.onGlobalMonthChange()" style="font-weight:800; font-size:16px;">
+        </div>
+
+        <div id="e-home" class="sub-section" style="margin-top:20px;">
+            <h4 style="color:var(--primary); font-size:20px; border-bottom:3px solid var(--secondary); padding-bottom:10px;">🟢 REGULAR ACCOUNTS OVERVIEW</h4>
+            <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+                <div class="stat-card" style="border-bottom-color: var(--primary);"><h3 id="e-reg-assign">0</h3><p>Assigned</p></div>
+                <div class="stat-card" style="border-bottom-color: var(--secondary);"><h3 id="e-reg-comp" style="color:var(--secondary);">0</h3><p>Completed</p></div>
+                <div class="stat-card" style="border-bottom-color: var(--danger);"><h3 id="e-reg-pend" style="color:var(--danger);">0</h3><p>Pending</p></div>
+                <div class="stat-card" style="background:#e0f2fe; border-bottom-color: #0284c7;"><h3 id="e-reg-t-amt" style="font-size:24px; color:#0284c7;">₹0</h3><p>Target Amt</p></div>
+                <div class="stat-card" style="background:#dcfce7; border-bottom-color: var(--secondary);"><h3 id="e-reg-c-amt" style="font-size:24px; color:var(--secondary);">₹0</h3><p>Collected</p></div>
+                <div class="stat-card" style="background:#fee2e2; border-bottom-color: var(--danger);"><h3 id="e-reg-r-amt" style="font-size:24px; color:var(--danger);">₹0</h3><p>Remaining</p></div>
+            </div>
+
+            <h4 style="color:#d97706; font-size:20px; border-bottom:3px solid #d97706; padding-bottom:10px; margin-top:30px;">🟠 MATURED ACCOUNTS OVERVIEW</h4>
+            <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+                <div class="stat-card" style="border-bottom-color: var(--primary);"><h3 id="e-mat-assign">0</h3><p>Assigned</p></div>
+                <div class="stat-card" style="border-bottom-color: var(--secondary);"><h3 id="e-mat-comp" style="color:var(--secondary);">0</h3><p>Completed</p></div>
+                <div class="stat-card" style="border-bottom-color: var(--danger);"><h3 id="e-mat-pend" style="color:var(--danger);">0</h3><p>Pending</p></div>
+                <div class="stat-card" style="background:#ffedd5; border-bottom-color: #d97706;"><h3 id="e-mat-t-amt" style="font-size:24px; color:#d97706;">₹0</h3><p>Target Amt</p></div>
+                <div class="stat-card" style="background:#dcfce7; border-bottom-color: var(--secondary);"><h3 id="e-mat-c-amt" style="font-size:24px; color:var(--secondary);">₹0</h3><p>Collected</p></div>
+                <div class="stat-card" style="background:#fee2e2; border-bottom-color: var(--danger);"><h3 id="e-mat-r-amt" style="font-size:24px; color:var(--danger);">₹0</h3><p>Remaining</p></div>
+            </div>
+
+            <h4 style="margin-top: 30px; font-size:18px;">💰 COLLECTION TYPE OVERVIEW (RECEIPTS)</h4>
+            <div class="stats-grid">
+                <div class="stat-card clickable" style="border-bottom-color: #3b82f6;" onclick="window.showQuickReport('PCR', false)"><h3 id="e-stat-pcr-rec" style="color:#3b82f6;">0</h3><p>PCR Receipts</p></div>
+                <div class="stat-card clickable" style="border-bottom-color: #8b5cf6;" onclick="window.showQuickReport('Lock Amount', false)"><h3 id="e-stat-lock-rec" style="color:#8b5cf6;">0</h3><p>Lock Amount</p></div>
+                <div class="stat-card clickable" style="border-bottom-color: #10b981;" onclick="window.showQuickReport('Office QR', false)"><h3 id="e-stat-qr-rec" style="color:#10b981;">0</h3><p>Office QR</p></div>
+                <div class="stat-card clickable" style="border-bottom-color: #f59e0b;" onclick="window.showQuickReport('OP', false)"><h3 id="e-stat-op-rec" style="color:#f59e0b;">0</h3><p>OP Count</p></div>
+            </div>
+
+            <h4 style="margin-top: 30px; font-size:18px;">🏠 HOME VISITS OVERVIEW (IMAGES UPLOADED)</h4>
+            <div class="stats-grid">
+                <div class="stat-card clickable" style="border-bottom-color: #3b82f6;" onclick="window.showQuickReport('PCR', true)"><h3 id="e-stat-pcr-vis" style="color:#3b82f6;">0</h3><p>PCR Visits</p></div>
+                <div class="stat-card clickable" style="border-bottom-color: #8b5cf6;" onclick="window.showQuickReport('Lock Amount', true)"><h3 id="e-stat-lock-vis" style="color:#8b5cf6;">0</h3><p>Lock Amount Visits</p></div>
+                <div class="stat-card clickable" style="border-bottom-color: #10b981;" onclick="window.showQuickReport('Office QR', true)"><h3 id="e-stat-qr-vis" style="color:#10b981;">0</h3><p>Office QR Visits</p></div>
+                <div class="stat-card clickable" style="border-bottom-color: #f59e0b;" onclick="window.showQuickReport('OP', true)"><h3 id="e-stat-op-vis" style="color:#f59e0b;">0</h3><p>OP Visits</p></div>
+            </div>
+
+            <div id="quick-report-box" class="hidden card" style="margin-top:10px; border-top:4px solid var(--primary);">
+                <h4 id="quick-report-title" style="color:var(--primary); font-size:18px;">REPORT</h4>
+                <div style="overflow-x:auto;"><table class="report-table"><thead><tr><th>Date/Time</th><th>Customer/HP</th><th>Amt</th><th>Details</th><th>Photos/Receipt</th></tr></thead><tbody id="quick-report-body"></tbody></table></div>
+                <button class="btn-red" onclick="document.getElementById('quick-report-box').classList.add('hidden')" style="width:auto; margin-top:20px; padding:10px 25px;">Close Report</button>
+            </div>
+        </div>
+
+        <div id="e-idcard" class="sub-section card hidden">
+            <h4>🪪 DIGITAL IDENTITY CARD</h4>
+            <div id="my-digital-id-area"></div>
+            <button onclick="window.print()" class="btn-print no-print" style="max-width: 360px; margin: 20px auto; display: block;">PRINT ID CARD</button>
+        </div>
+
+        <div id="e-reminders" class="sub-section card hidden">
+            <h4>📅 MY DAILY REMINDERS</h4>
+            <div class="no-print summary-box" style="display:flex; gap:10px; align-items:center; justify-content:center;">
+                <label style="margin:0; font-weight:700;">Filter Date:</label>
+                <input type="date" id="rem-date" style="max-width:200px; margin:0;">
+                <button class="btn-green" onclick="window.renderReminders()" style="margin:0; width:auto; padding:0 20px;">GET</button>
+            </div>
+            <button onclick="window.print()" class="btn-print no-print">PRINT REMINDERS</button>
+            <div style="overflow-x:auto;">
+                <table class="report-table"><thead><tr><th>HP Number</th><th>Customer</th><th>Mobile</th><th>Reason (Last Visit)</th></tr></thead><tbody id="rem-table-body"></tbody></table>
+            </div>
         </div>
 
         <div id="e-visit" class="sub-section card hidden no-print">
-            <p id="gps-status" style="color:red; font-weight:bold; text-align:center;">GPS Checking...</p>
-            <input type="text" id="v-name" placeholder="Customer Name"><input type="number" id="v-hp" placeholder="HP Number"><input type="text" id="v-vill" placeholder="Village">
-            <select id="v-stat" onchange="toggleV()"><option value="Not Paid">Not Paid</option><option value="Paid">Paid</option><option value="Seized">Seized</option></select>
-            
-            <div id="v-paid-logic" class="hidden">
-                <input type="number" id="v-amt" placeholder="Amt Paid">
-                <select id="v-pay-type" onchange="toggleL()"><option value="PCR">PCR</option><option value="Lock Amount">Lock Amount</option></select>
-                <div id="v-pcr-box" class="hidden"><label>తర్వాత అమౌంట్ కడతారా?</label><select id="v-pcr-later" onchange="togglePCRDate()"><option value="No">No</option><option value="Yes">Yes</option></select><input type="date" id="v-pcr-date" class="hidden"></div>
-                <div id="v-lock-box" class="hidden"><label>PPFC Done?</label><select id="v-ppfc" onchange="toggleReceipt()"><option value="No">No</option><option value="Yes">Yes</option></select><div id="v-receipt-box" class="hidden"><label>Receipt Photo:</label><input type="file" id="img-receipt" accept="image/*" capture="environment"></div></div>
+            <h4>🤝 CUSTOMER VISIT FORM</h4>
+            <div style="background:#dcfce7; color:#065f46; padding:15px; border-radius:10px; font-weight:700; font-size:14px; margin-bottom:25px; display:flex; align-items:center; justify-content:space-between; border:1px solid #10b981;">
+                <span>LOCATION STATUS:</span><span id="gps-status" style="color:var(--danger);">CHECKING GPS...</span>
             </div>
             
-            <div id="v-unpaid-logic"><input type="text" id="v-unr" placeholder="Reason"><input type="date" id="v-next"></div>
-            <div id="v-seized-logic" class="hidden"><label>Seize Time:</label><input type="time" id="v-seize-time"></div>
+            <label class="form-label">Customer Name</label>
+            <input type="text" id="v-name" placeholder="Enter Full Name">
             
-            <label id="lbl1">Photo 1 (Live):</label><input type="file" id="img1" accept="image/*" capture="environment">
-            <label id="lbl2">Photo 2 (Live):</label><input type="file" id="img2" accept="image/*" capture="environment">
-            <button class="btn-green" id="v-submit-btn">SUBMIT DATA</button>
+            <label class="form-label">Assigned HP Number</label>
+            <input type="text" id="v-hp" list="hp-list" placeholder="Type to Search / Select Assigned HP" autocomplete="off" oninput="window.checkHpType()" required>
+            <datalist id="hp-list"></datalist>
+            <div id="v-hp-type-display" style="font-weight:800; font-size:15px; margin-top:-5px; margin-bottom:10px;"></div>
+            
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-top:10px;">
+                <div><label class="form-label">Mobile Number</label><input type="number" id="v-number" placeholder="Optional"></div>
+                <div><label class="form-label">Village / Location</label><input type="text" id="v-vill" placeholder="Location"></div>
+            </div>
+            
+            <label class="form-label" style="color:var(--primary); margin-top:20px; font-size:16px;">Select Visit Status</label>
+            <select id="v-stat" onchange="window.toggleV()" style="border:2px solid var(--primary); font-weight:800; font-size:16px; padding:15px;">
+                <option value="Not Paid">🔴 NOT PAID</option>
+                <option value="Paid">🟢 PAID</option>
+                <option value="Seized">⚫ SEIZED</option>
+            </select>
+            
+            <div style="background:#f8fafc; padding:25px; border-radius:12px; border:2px solid #e2e8f0; margin-top:20px;">
+                <div id="v-paid-logic" class="hidden">
+                    <label class="form-label" style="color:var(--secondary); font-size:15px;">Amount Paid (₹)</label>
+                    <input type="number" id="v-amt" placeholder="Enter Amount" style="font-size:20px; font-weight:800; color:var(--secondary);">
+                    <label class="form-label" style="margin-top:15px;">Payment Mode</label>
+                    <select id="v-pay-type" onchange="window.toggleL()"><option value="PCR">PCR</option><option value="Lock Amount">Lock Amount</option><option value="Office QR">Office QR</option><option value="OP">OP</option></select> 
+                    <div id="v-pcr-box" class="hidden" style="margin-top:15px;"><label class="form-label">తర్వాత అమౌంట్ కడతారా?</label><select id="v-pcr-later" onchange="window.togglePCRDate()"><option value="No">No</option><option value="Yes">Yes</option></select><input type="date" id="v-pcr-date" class="hidden"></div>
+                    <div id="v-lock-box" class="hidden" style="margin-top:15px;"><label class="form-label">PPFC Done?</label><select id="v-ppfc" onchange="window.updateDynamicImages()"><option value="No">No</option><option value="Yes">Yes</option></select></div>
+                </div>
+                
+                <div id="v-unpaid-logic">
+                    <label class="form-label" style="color:var(--danger);">Reason for Not Paying</label><input type="text" id="v-unr" placeholder="Enter Valid Reason">
+                    <label class="form-label" style="margin-top:15px;">Next Promised Date</label><input type="date" id="v-next">
+                </div>
+                
+                <div id="v-seized-logic" class="hidden"><label class="form-label" style="color:var(--danger);">Seize Time</label><input type="time" id="v-seize-time"></div>
+                
+                <div id="dynamic-fields" style="margin-top:20px; border-top:2px dashed #cbd5e1; padding-top:20px;">
+                    <input type="text" id="v-op-to" class="hidden" placeholder="Who did you pay to?">
+                    <div id="qr-visit-div" class="hidden"><label class="form-label" style="color:var(--danger);">Are you visited customer home?</label><select id="v-visited-home" onchange="window.updateDynamicImages()"><option value="No">No</option><option value="Yes">Yes</option></select></div>
+                    <div id="img-receipt-div" class="hidden"><label id="lbl-receipt" class="form-label" style="margin-top:15px;"></label><input type="file" id="img-receipt" accept="image/*" capture="environment"></div>
+                    <div id="img-cust-div" class="hidden"><label id="lbl-cust-img" class="form-label" style="margin-top:15px;">Customer Image (Mandatory)</label><input type="file" id="img-cust" accept="image/*" capture="environment"></div>
+                    <div id="img-house-div" class="hidden"><label id="lbl-house-img" class="form-label" style="margin-top:15px;">House / Asset Image (Mandatory)</label><input type="file" id="img-house" accept="image/*" capture="environment"></div>
+                </div>
+            </div>
+            <button class="btn-green" id="v-submit-btn" onclick="window.submitVisit()" style="margin-top:30px; height:55px; font-size:18px;">✅ SUBMIT VISIT DATA</button>
         </div>
 
         <div id="e-target" class="sub-section card hidden">
-            <h4>My Target Summary</h4>
-            <div id="e-target-summary" class="summary-box"></div>
-            <table class="report-table"><thead><tr><th>HP Number</th><th>Customer</th><th>Status</th><th>Date</th></tr></thead><tbody id="e-target-body"></tbody></table>
+            <h4>🎯 MY TARGET SUMMARY</h4>
+            <div id="e-target-summary" style="font-size:16px; color:var(--primary); font-weight:800; text-align:center; margin-bottom:25px; padding:15px; background:#f0f9ff; border-radius:10px; border:2px solid #bae6fd; line-height:1.8;"></div>
+            <div style="overflow-x:auto;"><table class="report-table"><thead><tr><th>HP Number</th><th>Type</th><th>Customer</th><th>Status</th><th>Date</th></tr></thead><tbody id="e-target-body"></tbody></table></div>
+            <button onclick="window.print()" class="btn-print no-print">PRINT TARGET</button>
         </div>
 
         <div id="e-report" class="sub-section card hidden">
-            <h4>My Detailed history</h4>
-            <div class="no-print"><input type="date" id="e-rep-date"><button id="e-rep-search-btn">Search Report</button></div>
-            <div style="overflow-x:auto;"><table class="report-table"><thead><tr><th>Date/Time</th><th>Customer/HP</th><th>Stat/Amt</th><th>Details</th><th>Photos</th></tr></thead><tbody id="e-report-body"></tbody></table></div>
+            <h4>📋 MY DETAILED HISTORY</h4>
+            <div class="no-print summary-box" style="display:flex; gap:10px; justify-content:center; align-items:center;">
+                <label style="font-weight:700;">Search Month:</label>
+                <input type="month" id="e-rep-month" style="max-width:200px; margin:0;">
+                <button class="btn-green" onclick="window.renderEmployeeSelfReport()" style="width:auto; margin:0; padding:0 25px;">SEARCH</button>
+            </div>
+            <button onclick="window.print()" class="btn-print no-print">PRINT REPORT</button>
+            <div style="overflow-x:auto;"><table class="report-table"><thead><tr><th>Date/Time</th><th>Customer/HP</th><th>Stat/Amt</th><th>Reason/Details</th><th>Photos/Receipt</th></tr></thead><tbody id="e-report-body"></tbody></table></div>
         </div>
-
-        <button class="btn-red no-print" onclick="location.reload()">LOGOUT</button>
     </div>
 </div>
 
@@ -165,145 +508,542 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
     import { getDatabase, ref, set, push, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyA6FCJuMmZgMS5NyJer7ceDY81OSFaK8TQ",
-        authDomain: "sri-vishnu-priya-finance.firebaseapp.com",
-        projectId: "sri-vishnu-priya-finance",
-        storageBucket: "sri-vishnu-priya-finance.firebasestorage.app",
-        messagingSenderId: "811246440030",
-        appId: "1:811246440030:web:6a5bf572a8a33fcf0ceecf"
-    };
-
-    const app = initializeApp(firebaseConfig);
+    const firebaseConfig = { apiKey: "AIzaSyA6FCJuMmZgMS5NyJer7ceDY81OSFaK8TQ", authDomain: "sri-vishnu-priya-finance.firebaseapp.com", projectId: "sri-vishnu-priya-finance", storageBucket: "sri-vishnu-priya-finance.firebasestorage.app", messagingSenderId: "811246440030", appId: "1:811246440030:web:6a5bf572a8a33fcf0ceecf" };
+    const app = initializeApp(firebaseConfig); 
     const db = getDatabase(app);
 
-    let current = null, gps = "0,0", allEmps = [], allVisits = [], allAssigns = {};
+    window.current = null; window.adminCache = null; window.isImpersonating = false;
+    window.gps = "0,0"; window.allEmps = []; window.allVisits = []; window.allBranches = []; window.allAssigns = {};
+    window.appLogoBase64 = "https://via.placeholder.com/300x120?text=Upload+Logo+in+Admin";
+    window.adminSettings = { id: "rajesh", pass: "rajesh", lockPass: "rajesh" };
+    window.isSecuredUnlocked = false; window.pendingTargetId = ''; window.pendingTargetNav = null;
 
-    onValue(ref(db, 'employees'), s => { allEmps = s.val() ? Object.values(s.val()) : []; renderEmpList(); });
-    onValue(ref(db, 'visits'), s => { allVisits = s.val() ? Object.values(s.val()) : []; });
-    onValue(ref(db, 'assignments'), s => { allAssigns = s.val() || {}; });
+    onValue(ref(db, 'adminSettings'), s => { if(s.val()) window.adminSettings = { ...window.adminSettings, ...s.val() }; });
+    onValue(ref(db, 'branches'), s => { window.allBranches = s.val() ? Object.values(s.val()) : []; window.updateDropdowns(); });
+    onValue(ref(db, 'employees'), s => { window.allEmps = s.val() ? Object.values(s.val()) : []; window.renderEmpList(); if(window.current && window.current.id === 'admin' && !window.isImpersonating) window.updateAdminDashboardStats(); if(window.current && window.current.id !== 'admin') { window.current = window.allEmps.find(x => x.id === window.current.id); window.updateEmployeeDashState(); } });
+    onValue(ref(db, 'visits'), s => { window.allVisits = s.val() ? Object.values(s.val()) : []; if(window.current && window.current.id === 'admin' && !window.isImpersonating) window.updateAdminDashboardStats(); if(window.current && window.current.id !== 'admin') { window.updateEmployeeDashboardStats(); if(!document.getElementById('e-target').classList.contains('hidden')) window.renderTarget(); } });
+    onValue(ref(db, 'assignments'), s => { window.allAssigns = s.val() || {}; if(window.current && window.current.id === 'admin' && !window.isImpersonating) window.updateAdminDashboardStats(); if(window.current && window.current.id !== 'admin') { window.populateAssignedHPs(); window.updateEmployeeDashboardStats(); } });
+    onValue(ref(db, 'settings/logo'), s => { if(s.val()) { window.appLogoBase64 = s.val(); document.documentElement.style.setProperty('--logo-url', `url('${window.appLogoBase64}')`); if(window.current && window.current.id !== 'admin') window.updateEmployeeDashState(); }});
+
+    window.getEmpAssignments = (empId, month) => { let a = window.allAssigns[empId]; if(!a) return { r:[], m:[], rAmt:0, mAmt:0 }; if(Array.isArray(a)) return { r:a, m:[], rAmt:0, mAmt:0 }; let mData = a[month]; if(!mData) return { r:[], m:[], rAmt:0, mAmt:0 }; return { r: mData.regularHPs || [], m: mData.maturedHPs || [], rAmt: parseFloat(mData.regularTargetAmt) || 0, mAmt: parseFloat(mData.maturedTargetAmt) || 0 }; };
+
+    window.startGPS = () => { if(navigator.geolocation) { navigator.geolocation.getCurrentPosition(p => { window.gps = p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5); document.getElementById('gps-status').innerText = "✅ GPS CONNECTED"; document.getElementById('gps-status').style.color = "var(--secondary)"; }); } };
+
+    window.compressImage = (file) => new Promise((resolve, reject) => { const reader = new FileReader(); reader.readAsDataURL(file); reader.onload = event => { const img = new Image(); img.src = event.target.result; img.onload = () => { const canvas = document.createElement('canvas'); const MAX_WIDTH = 800; const MAX_HEIGHT = 800; let width = img.width; let height = img.height; if (width > height) { if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; } } else { if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; } } canvas.width = width; canvas.height = height; const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, width, height); resolve(canvas.toDataURL('image/jpeg', 0.6)); }; img.onerror = error => reject(error); }; reader.onerror = error => reject(error); });
 
     window.handleLogin = () => {
-        const id = document.getElementById('l-id').value, ps = document.getElementById('l-pass').value;
-        if(id === "rajesh" && ps === "rajesh") {
-            current = {id:'admin', name:'Rajesh'};
-            document.getElementById('login-section').classList.add('hidden');
-            document.getElementById('admin-dashboard').classList.remove('hidden');
+        const id = document.getElementById('l-id').value.trim(); const ps = document.getElementById('l-pass').value.trim();
+        if(!id || !ps) return alert("Please enter User ID and Password!");
+        const now = new Date(); const mStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+        if(document.getElementById('emp-dash-month-global')) { document.getElementById('emp-dash-month-global').value = mStr; }
+        if(document.getElementById('e-rep-month')) { document.getElementById('e-rep-month').value = mStr; }
+        if((id === window.adminSettings.id && ps === window.adminSettings.pass) || (id === "siva" && ps === "sai")) {
+            window.current = {id:'admin', name:'Admin'}; document.getElementById('main-login-wrap').classList.add('hidden'); document.body.classList.remove('login-active'); document.getElementById('admin-dashboard').classList.remove('hidden'); window.updateAdminDashboardStats(); 
         } else {
-            const e = allEmps.find(x => x.id === id && x.pass === ps);
-            if(e) {
-                current = e;
-                document.getElementById('login-section').classList.add('hidden');
-                document.getElementById('employee-dashboard').classList.remove('hidden');
-                document.getElementById('e-name-tag').innerText = "Welcome, " + e.name;
-                startGPS();
-            } else alert("Invalid ID/Password");
+            const e = window.allEmps.find(x => x.id === id && x.pass === ps);
+            if(e) { window.current = e; document.getElementById('main-login-wrap').classList.add('hidden'); document.body.classList.remove('login-active'); document.getElementById('employee-dashboard').classList.remove('hidden'); document.getElementById('e-name-tag').innerText = e.name; window.startGPS(); window.populateAssignedHPs(); window.updateEmployeeDashState(); window.updateEmployeeDashboardStats(); window.renderIDCard(); } 
+            else { alert("Invalid ID/Password"); }
         }
     };
 
-    window.submitVisit = async () => {
-        if(!confirm("సబ్మిట్ చేయాలా?")) return;
-        const f1 = document.getElementById('img1').files[0], f2 = document.getElementById('img2').files[0], fr = document.getElementById('img-receipt').files[0];
-        if(!f1 || !f2) return alert("2 Photos required!");
-        const toB64 = f => new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
+    window.updateAdminDashboardStats = () => {
+        if(!window.current || window.current.id !== 'admin') return;
+        document.getElementById('stat-tot-emp').innerText = window.allEmps.filter(e => e.status !== 'Inactive').length;
+        let totalAssigned = 0; Object.values(window.allAssigns).forEach(empA => { if(Array.isArray(empA)) { totalAssigned += empA.length; } else { Object.values(empA).forEach(m => { totalAssigned += (m.regularHPs||[]).length + (m.maturedHPs||[]).length; }); } });
+        document.getElementById('stat-tot-assign').innerText = totalAssigned; document.getElementById('stat-tot-comp').innerText = [...new Set(window.allVisits.filter(v => v.stat === 'Paid' || v.stat === 'Seized').map(v => v.hp))].length;
+    };
+
+    window.uploadAdminLogo = async () => { const file = document.getElementById('admin-logo-upload').files[0]; if(!file) return alert("Select Logo First!"); const btn = document.getElementById('btn-upload-logo'); btn.innerText = "Uploading..."; btn.disabled = true; try { const base64Logo = await window.compressImage(file); await set(ref(db, 'settings/logo'), base64Logo); alert("App Logo Updated Successfully!"); } catch(e) { alert("Error: " + e.message); } finally { btn.innerText = "Save New Logo"; btn.disabled = false; } };
+    window.updateAdminCreds = () => { const oldP = document.getElementById('sec-old-pass').value; const newId = document.getElementById('sec-new-id').value.trim(); const newP = document.getElementById('sec-new-pass').value.trim(); if(!oldP || !newId || !newP) return alert("Please fill all fields!"); if(oldP !== window.adminSettings.pass) return alert("Old Password is wrong!"); set(ref(db, 'adminSettings/id'), newId); set(ref(db, 'adminSettings/pass'), newP); alert("Admin Login Credentials Updated!"); ['sec-old-pass','sec-new-id','sec-new-pass'].forEach(i => document.getElementById(i).value=''); };
+    window.updateLockPass = () => { const oldL = document.getElementById('sec-old-lock').value; const newL = document.getElementById('sec-new-lock').value.trim(); if(!oldL || !newL) return alert("Please fill all fields!"); if(oldL !== window.adminSettings.lockPass) return alert("Old Lock Password is wrong!"); set(ref(db, 'adminSettings/lockPass'), newL); alert("Security Lock Password Updated!"); ['sec-old-lock','sec-new-lock'].forEach(i => document.getElementById(i).value=''); };
+    window.unlockSecurity = () => { const pwd = document.getElementById('sec-lock-input').value; if(pwd === window.adminSettings.lockPass) { window.isSecuredUnlocked = true; document.getElementById('sec-lock-input').value = ""; window.showSub(window.pendingTargetId, window.pendingTargetNav); } else { alert("Incorrect Security Password!"); } };
+    window.addBranch = () => { const n = document.getElementById('new-branch-name').value.trim(); if(n && confirm(`Add ${n}?`)) { set(ref(db, 'branches/'+n), {name:n}).then(() => { document.getElementById('new-branch-name').value=""; }); } };
+    window.deleteBranch = (name) => { if(confirm(`Are you sure you want to permanently DELETE the branch: ${name}?`)) { set(ref(db, 'branches/' + name), null).then(() => alert("Branch Deleted Successfully!")); } };
+
+    window.showSub = (id, element = null) => { 
+        const securedSections = ['a-branch-mgmt', 'a-reg', 'a-settings'];
+        if (window.current && window.current.id === 'admin' && securedSections.includes(id) && !window.isSecuredUnlocked) {
+            window.pendingTargetId = id; window.pendingTargetNav = element;
+            document.querySelectorAll('.sub-section').forEach(s => s.classList.add('hidden')); document.getElementById('a-lock-screen').classList.remove('hidden');
+            if(element) { document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active')); element.classList.add('active'); } return;
+        }
+        document.querySelectorAll('.sub-section').forEach(s => s.classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); 
+        if(element) { document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active')); element.classList.add('active'); }
+        if(id === 'e-target') window.renderTarget(); 
+        if(id === 'e-visit') window.updateDynamicImages(); 
+        if(id === 'e-idcard') window.renderIDCard();
+        if(id === 'e-reminders') { if(!document.getElementById('rem-date').value) { document.getElementById('rem-date').value = new Date().toISOString().split('T')[0]; } window.renderReminders(); }
+    };
+
+    window.loadImpEmps = () => { const b = document.getElementById('imp-br-sel').value; document.getElementById('imp-em-sel').innerHTML = '<option value="">2. Select Employee</option>' + window.allEmps.filter(e => e.branch === b).map(e => `<option value="${e.id}">${e.name}</option>`).join(''); };
+
+    // --- FIX FOR ADMIN VIEW EMP DASHBOARD (NO IMPERSONATION) ---
+    window.viewAdminEmpDash = () => {
+        const eid = document.getElementById('imp-em-sel').value; 
+        const mo = document.getElementById('imp-mo-sel').value;
+        if(!eid || !mo) return alert("Please select Employee and Month!");
         
-        const data = {
-            date: new Date().toISOString().split('T')[0], time: new Date().toLocaleTimeString(),
-            eid: current.id, ename: current.name, cname: document.getElementById('v-name').value, hp: document.getElementById('v-hp').value,
-            vill: document.getElementById('v-vill').value, stat: document.getElementById('v-stat').value, amt: document.getElementById('v-amt').value || 0,
-            type: document.getElementById('v-pay-type').value || "---", pcrDate: document.getElementById('v-pcr-date').value || "---",
-            ppfc: document.getElementById('v-ppfc').value || "No", unr: document.getElementById('v-unr').value || "---", 
-            next: document.getElementById('v-next').value || "---", seizeTime: document.getElementById('v-seize-time').value || "---", 
-            loc: gps, i1: await toB64(f1), i2: await toB64(f2), ir: fr ? await toB64(fr) : "N/A"
-        };
-        push(ref(db, 'visits'), data).then(() => { alert("Successfully Submitted!"); location.reload(); });
+        const impEmp = window.allEmps.find(e => e.id === eid);
+        if(!impEmp) return;
+
+        const ass = window.getEmpAssignments(eid, mo);
+        const myVisits = window.allVisits.filter(v => v.eid === eid && v.date.startsWith(mo));
+        const completedVisits = myVisits.filter(v => v.stat === 'Paid' || v.stat === 'Seized');
+
+        const compReg = [...new Set(completedVisits.filter(v => ass.r.includes(v.hp)).map(v => v.hp))].length;
+        const colRegAmt = completedVisits.filter(v => ass.r.includes(v.hp)).reduce((s, v) => s + parseFloat(v.amt || 0), 0);
+        
+        const compMat = [...new Set(completedVisits.filter(v => ass.m.includes(v.hp)).map(v => v.hp))].length;
+        const colMatAmt = completedVisits.filter(v => ass.m.includes(v.hp)).reduce((s, v) => s + parseFloat(v.amt || 0), 0);
+        
+        const myPaidVisits = myVisits.filter(v => v.stat === 'Paid');
+
+        let html = `
+            <div style="background:#fff; padding:25px; border-radius:12px; border:2px solid var(--primary);">
+                <h3 style="color:var(--primary); margin-top:0; font-size:22px; font-weight:800; border-bottom:2px solid var(--bg); padding-bottom:10px;">DASHBOARD VIEW: ${impEmp.name} (${mo})</h3>
+                
+                <h4 style="color:var(--secondary); font-size:18px; margin-top:20px;">🟢 REGULAR ACCOUNTS</h4>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; background:#f0fdf4; padding:15px; border-radius:8px; border:1px solid #bbf7d0;">
+                    <div><b>Assigned:</b> ${ass.r.length}</div> <div><b>Completed:</b> ${compReg}</div> <div><b>Pending:</b> ${ass.r.length - compReg}</div>
+                    <div><b>Target:</b> ₹${ass.rAmt}</div> <div style="color:var(--secondary);"><b>Collected:</b> ₹${colRegAmt}</div> <div style="color:var(--danger);"><b>Remaining:</b> ₹${ass.rAmt - colRegAmt}</div>
+                </div>
+
+                <h4 style="color:#d97706; font-size:18px; margin-top:20px;">🟠 MATURED ACCOUNTS</h4>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; background:#fffbeb; padding:15px; border-radius:8px; border:1px solid #fde68a;">
+                    <div><b>Assigned:</b> ${ass.m.length}</div> <div><b>Completed:</b> ${compMat}</div> <div><b>Pending:</b> ${ass.m.length - compMat}</div>
+                    <div><b>Target:</b> ₹${ass.mAmt}</div> <div style="color:var(--secondary);"><b>Collected:</b> ₹${colMatAmt}</div> <div style="color:var(--danger);"><b>Remaining:</b> ₹${ass.mAmt - colMatAmt}</div>
+                </div>
+
+                <h4 style="color:#3b82f6; font-size:18px; margin-top:20px;">💰 RECEIPTS</h4>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px; background:#eff6ff; padding:15px; border-radius:8px; border:1px solid #bfdbfe;">
+                    <div><b>PCR:</b> ${myPaidVisits.filter(v => v.type === 'PCR').length}</div>
+                    <div><b>Lock Amt:</b> ${myPaidVisits.filter(v => v.type === 'Lock Amount').length}</div>
+                    <div><b>Office QR:</b> ${myPaidVisits.filter(v => v.type === 'Office QR').length}</div>
+                    <div><b>OP:</b> ${myPaidVisits.filter(v => v.type && v.type.startsWith('OP')).length}</div>
+                </div>
+
+                <h4 style="color:#8b5cf6; font-size:18px; margin-top:20px;">🏠 HOME VISITS (With Images)</h4>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px; background:#faf5ff; padding:15px; border-radius:8px; border:1px solid #ddd6fe;">
+                    <div><b>PCR:</b> ${myPaidVisits.filter(v => v.type === 'PCR' && v.i1 !== 'N/A').length}</div>
+                    <div><b>Lock Amt:</b> ${myPaidVisits.filter(v => v.type === 'Lock Amount' && v.i1 !== 'N/A').length}</div>
+                    <div><b>Office QR:</b> ${myPaidVisits.filter(v => v.type === 'Office QR' && v.i1 !== 'N/A').length}</div>
+                    <div><b>OP:</b> ${myPaidVisits.filter(v => v.type && v.type.startsWith('OP') && v.i1 !== 'N/A').length}</div>
+                </div>
+            </div>
+        `;
+        document.getElementById('admin-emp-dash-view-content').innerHTML = html;
+        document.getElementById('admin-emp-dash-view-content').classList.remove('hidden');
     };
 
-    // --- Admin Search Logic ---
-    window.renderAdminEmpReport = () => {
-        const k = document.getElementById('a-search-val').value.toLowerCase();
-        const data = allVisits.filter(v => v.eid.toLowerCase().includes(k) || v.ename.toLowerCase().includes(k));
-        document.getElementById('a-emp-rep-body').innerHTML = data.map(v => `
-            <tr><td>${v.date}<br>${v.time}</td><td>${v.cname}<br><b>${v.hp}</b></td><td>${v.vill}</td><td>${v.stat}<br>${v.amt}</td>
-            <td>Type: ${v.type}<br>Next: ${v.next}<br>Seize: ${v.seizeTime}</td><td><small>${v.loc}</small></td>
-            <td><img src="${v.i1}" class="img-preview" onclick="window.open(this.src)"><img src="${v.i2}" class="img-preview" onclick="window.open(this.src)">
-            ${v.ir !== 'N/A' ? '<br>Recpt:<br><img src="'+v.ir+'" class="img-preview" onclick="window.open(this.src)">' : ''}</td></tr>`).join('');
+    window.onGlobalMonthChange = () => { window.populateAssignedHPs(); window.updateEmployeeDashboardStats(); if(!document.getElementById('e-target').classList.contains('hidden')) window.renderTarget(); };
+
+    window.updateEmployeeDashboardStats = () => {
+        if(!window.current || window.current.id === 'admin') return;
+        const mo = document.getElementById('emp-dash-month-global').value;
+        const ass = window.getEmpAssignments(window.current.id, mo);
+        const myVisits = window.allVisits.filter(v => v.eid === window.current.id && v.date.startsWith(mo));
+        const completedVisits = myVisits.filter(v => v.stat === 'Paid' || v.stat === 'Seized');
+
+        const compReg = [...new Set(completedVisits.filter(v => ass.r.includes(v.hp)).map(v => v.hp))].length;
+        const colRegAmt = completedVisits.filter(v => ass.r.includes(v.hp)).reduce((s, v) => s + parseFloat(v.amt || 0), 0);
+        document.getElementById('e-reg-assign').innerText = ass.r.length; document.getElementById('e-reg-comp').innerText = compReg; document.getElementById('e-reg-pend').innerText = ass.r.length - compReg;
+        document.getElementById('e-reg-t-amt').innerText = "₹" + ass.rAmt; document.getElementById('e-reg-c-amt').innerText = "₹" + colRegAmt; document.getElementById('e-reg-r-amt').innerText = "₹" + (ass.rAmt - colRegAmt);
+
+        const compMat = [...new Set(completedVisits.filter(v => ass.m.includes(v.hp)).map(v => v.hp))].length;
+        const colMatAmt = completedVisits.filter(v => ass.m.includes(v.hp)).reduce((s, v) => s + parseFloat(v.amt || 0), 0);
+        document.getElementById('e-mat-assign').innerText = ass.m.length; document.getElementById('e-mat-comp').innerText = compMat; document.getElementById('e-mat-pend').innerText = ass.m.length - compMat;
+        document.getElementById('e-mat-t-amt').innerText = "₹" + ass.mAmt; document.getElementById('e-mat-c-amt').innerText = "₹" + colMatAmt; document.getElementById('e-mat-r-amt').innerText = "₹" + (ass.mAmt - colMatAmt);
+
+        const myPaidVisits = myVisits.filter(v => v.stat === 'Paid');
+        document.getElementById('e-stat-pcr-rec').innerText = myPaidVisits.filter(v => v.type === 'PCR').length;
+        document.getElementById('e-stat-lock-rec').innerText = myPaidVisits.filter(v => v.type === 'Lock Amount').length;
+        document.getElementById('e-stat-qr-rec').innerText = myPaidVisits.filter(v => v.type === 'Office QR').length;
+        document.getElementById('e-stat-op-rec').innerText = myPaidVisits.filter(v => v.type && v.type.startsWith('OP')).length;
+
+        document.getElementById('e-stat-pcr-vis').innerText = myPaidVisits.filter(v => v.type === 'PCR' && v.i1 !== 'N/A').length;
+        document.getElementById('e-stat-lock-vis').innerText = myPaidVisits.filter(v => v.type === 'Lock Amount' && v.i1 !== 'N/A').length;
+        document.getElementById('e-stat-qr-vis').innerText = myPaidVisits.filter(v => v.type === 'Office QR' && v.i1 !== 'N/A').length;
+        document.getElementById('e-stat-op-vis').innerText = myPaidVisits.filter(v => v.type && v.type.startsWith('OP') && v.i1 !== 'N/A').length;
     };
 
-    window.renderBranchReport = () => {
-        const b = document.getElementById('b-search-input').value.toLowerCase(), mo = document.getElementById('b-month-val').value;
-        if(!b || !mo) return alert("Branch & Month సెలెక్ట్ చేయండి!");
-        const emps = allEmps.filter(x => x.branch.toLowerCase().includes(b));
-        let h = `<table class="report-table"><thead><tr><th>Name</th><th>Aadhar</th><th>Target</th><th>Done</th><th>Collected</th><th>%</th></tr></thead><tbody>`;
-        emps.forEach(e => {
-            const assigned = (allAssigns[e.id] || []).length;
-            const monthlyVisits = allVisits.filter(v => v.eid === e.id && v.date.startsWith(mo) && (v.stat === 'Paid' || v.stat === 'Seized'));
-            const dCount = [...new Set(monthlyVisits.map(v => v.hp))].length;
-            const amt = monthlyVisits.reduce((s, v) => s + parseInt(v.amt || 0), 0);
-            h += `<tr><td>${e.name}</td><td>${e.aadhar}</td><td>${assigned}</td><td>${dCount}</td><td>${amt}</td><td><b>${assigned>0?((dCount/assigned)*100).toFixed(1):0}%</b></td></tr>`;
-        });
-        document.getElementById('b-results').innerHTML = h + `</tbody></table>`;
+    window.showQuickReport = (type, reqVisit) => {
+        const box = document.getElementById('quick-report-box');
+        const title = document.getElementById('quick-report-title');
+        const tbody = document.getElementById('quick-report-body');
+        const mo = document.getElementById('emp-dash-month-global').value;
+        
+        box.classList.remove('hidden');
+        
+        let data = window.allVisits.filter(v => v.eid === window.current.id && v.date.startsWith(mo) && v.stat === 'Paid');
+        data = data.filter(v => type === 'OP' ? (v.type && v.type.startsWith('OP')) : v.type === type);
+        
+        if (reqVisit) { 
+            data = data.filter(v => v.i1 !== 'N/A'); 
+            title.innerText = `🏠 ${type.toUpperCase()} HOME VISITS REPORT`; 
+        } else { 
+            title.innerText = `📋 ${type.toUpperCase()} RECEIPTS REPORT`; 
+        }
+        
+        if(data.length === 0) { 
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--danger); font-weight:bold; font-size:16px;">NO DATA FOUND</td></tr>`; 
+            return; 
+        }
+        
+        tbody.innerHTML = data.map(v => `
+            <tr>
+                <td><b>${v.date}</b><br><small>${v.time}</small></td>
+                <td><b>${v.cname}</b><br><b style="color:var(--primary); font-size:16px;">${v.hp}</b><br><span style="color:#d97706; font-weight:800; font-size:12px;">[${v.accType || 'REGULAR'}]</span></td>
+                <td><b style="color:var(--secondary); font-size:16px;">₹${v.amt}</b></td>
+                <td><b>Type:</b> ${v.type}</td>
+                <td>
+                    ${v.i1 !== 'N/A' ? `<img src="${v.i1}" class="img-preview" onclick="window.open(this.src)" title="Customer Image">` : ''}
+                    ${v.i2 !== 'N/A' ? `<img src="${v.i2}" class="img-preview" onclick="window.open(this.src)" title="House Image">` : ''}
+                    ${v.ir !== 'N/A' ? `<br><img src="${v.ir}" class="img-preview" onclick="window.open(this.src)" title="Receipt/Proof">` : ''}
+                </td>
+            </tr>
+        `).join('');
+        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
-    window.loadMonthlyEmps = () => {
-        const b = document.getElementById('m-branch-input').value.toLowerCase();
-        const list = allEmps.filter(e => e.branch.toLowerCase().includes(b));
-        document.getElementById('m-emp-sel').innerHTML = list.map(e => `<option value="${e.id}">${e.name} (${e.id})</option>`).join('');
-        document.getElementById('m-selection-box').classList.remove('hidden');
+    window.saveEmployee = async () => {
+        const n=document.getElementById('r-name').value, id=document.getElementById('r-init-id').value, ad=document.getElementById('r-aadhar').value, br=document.getElementById('r-branch-select').value, ps=document.getElementById('r-pass').value, mob=document.getElementById('r-mobile').value, fat=document.getElementById('r-father').value, des=document.getElementById('r-designation').value, vil=document.getElementById('r-vill').value, addr=document.getElementById('r-address').value, join=document.getElementById('r-join').value;
+        if(!n||!id||!br||!ps) return alert("Fill all mandatory fields (Name, ID, Branch, Password)!");
+        const btn = document.getElementById('save-emp-btn'); btn.innerText = "Saving... Please wait"; btn.disabled = true;
+        try {
+            let photoData = "N/A", idProofData = "N/A"; const existingEmp = window.allEmps.find(x => x.id === id);
+            if(existingEmp) { photoData = existingEmp.photo || "N/A"; idProofData = existingEmp.idProof || "N/A"; }
+            const fPhoto = document.getElementById('r-photo').files[0]; const fProof = document.getElementById('r-id-proof').files[0];
+            if(fPhoto) photoData = await window.compressImage(fPhoto); if(fProof) idProofData = await window.compressImage(fProof);
+            const status = existingEmp ? (existingEmp.status || "Active") : "Active"; const inactiveDate = existingEmp ? (existingEmp.inactiveDate || "") : "";
+            const empData = { id, name:n, mobile:mob, aadhar:ad, branch:br, pass:ps, father: fat, designation: des, village: vil, address: addr, joinDate: join, photo: photoData, idProof: idProofData, status: status, inactiveDate: inactiveDate };
+            await set(ref(db,'employees/'+id), empData); alert("Employee Saved Successfully!"); window.cancelEdit();
+        } catch (e) { alert("Error saving: " + e.message); } finally { btn.innerText = "SAVE EMPLOYEE"; btn.disabled = false; }
     };
 
-    window.renderMonthlyReport = () => {
-        const id = document.getElementById('m-emp-sel').value, mo = document.getElementById('m-mo-input').value;
-        const data = allVisits.filter(v => v.eid === id && v.date.startsWith(mo));
-        const assigned = (allAssigns[id] || []).length, done = [...new Set(data.filter(v=>v.stat==='Paid'||v.stat==='Seized').map(v=>v.hp))].length;
-        document.getElementById('m-summary').innerHTML = `Assigned: ${assigned} | Completed: ${done} | Pending: ${assigned - done}`;
-        document.getElementById('m-summary').classList.remove('hidden');
-        document.getElementById('m-table-body').innerHTML = data.map(v => `<tr><td>${v.date}</td><td>${v.hp}</td><td>${v.stat}</td><td>${v.amt}</td></tr>`).join('');
+    window.editEmp = (id) => {
+        const e = window.allEmps.find(x => x.id === id);
+        if(e) {
+            document.getElementById('r-name').value = e.name; document.getElementById('r-init-id').value = e.id; document.getElementById('r-init-id').readOnly = true; document.getElementById('r-mobile').value = e.mobile || ""; document.getElementById('r-aadhar').value = e.aadhar || ""; document.getElementById('r-branch-select').value = e.branch; document.getElementById('r-pass').value = e.pass; document.getElementById('r-father').value = e.father || ""; document.getElementById('r-designation').value = e.designation || ""; document.getElementById('r-vill').value = e.village || ""; document.getElementById('r-address').value = e.address || ""; document.getElementById('r-join').value = e.joinDate || ""; document.getElementById('edit-mode-label').style.display = 'block'; document.getElementById('cancel-edit-btn').classList.remove('hidden'); window.scrollTo(0,0);
+        }
     };
 
-    // --- Emp Search Logic ---
-    window.renderEmployeeSelfReport = () => {
-        const d = document.getElementById('e-rep-date').value;
-        const my = allVisits.filter(v => v.eid === current.id && (!d || v.date === d));
-        document.getElementById('e-report-body').innerHTML = my.map(v => `
-            <tr><td>${v.date}<br>${v.time}</td><td>${v.cname}<br><b>${v.hp}</b></td><td>${v.stat}<br>${v.amt}</td><td>${v.vill}<br>Type: ${v.type}</td>
-            <td><img src="${v.i1}" class="img-preview"><img src="${v.i2}" class="img-preview">
-            ${v.ir !== 'N/A' ? '<br>Recpt:<img src="'+v.ir+'" class="img-preview">' : ''}</td></tr>`).join('');
+    window.cancelEdit = () => { 
+        ['r-name', 'r-init-id', 'r-mobile', 'r-aadhar', 'r-pass', 'r-father', 'r-designation', 'r-vill', 'r-address', 'r-join'].forEach(i => document.getElementById(i).value = ""); document.getElementById('r-photo').value = ""; document.getElementById('r-id-proof').value = ""; document.getElementById('r-init-id').readOnly = false; document.getElementById('edit-mode-label').style.display = 'none'; document.getElementById('cancel-edit-btn').classList.add('hidden'); 
     };
 
-    window.showSub = (id) => { document.querySelectorAll('.sub-section').forEach(s => s.classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); if(id === 'a-assign') populateAssignSelect(); if(id === 'a-att') renderAttendance(); if(id === 'e-target') renderTarget(); };
-    function renderEmpList() { const l = document.getElementById('a-reg-list'); if(l) l.innerHTML = allEmps.map((e,i) => `<tr><td>${e.id}</td><td>${e.name}</td><td>${e.branch}</td><td>${e.aadhar||'---'}</td><td><button onclick="editEmp(${i})">Edit</button></td></tr>`).join(''); }
-    window.editEmp = (i) => { const e = allEmps[i]; document.getElementById('r-name').value = e.name; document.getElementById('r-branch').value = e.branch; document.getElementById('r-pass').value = e.pass; document.getElementById('r-aadhar').value = e.aadhar||""; document.getElementById('edit-idx').value = i; window.showSub('a-reg'); };
-    function renderAttendance() { document.getElementById('att-body').innerHTML = allEmps.map(e => { const d = [...new Set(allVisits.filter(v=>v.eid === e.id).map(v=>v.date))].length; return `<tr><td>${e.name}</td><td>${e.id}</td><td>${e.branch}</td><td>${e.aadhar||'---'}</td><td><b>${d} Days</b></td></tr>`; }).join(''); }
-    function populateAssignSelect() { document.getElementById('as-emp-sel').innerHTML = allEmps.map(e => `<option value="${e.id}">${e.name}</option>`).join(''); }
-    function renderTarget() { const myA = allAssigns[current.id] || []; const myP = allVisits.filter(v => v.eid === current.id && (v.stat === 'Paid' || v.stat === 'Seized')); const done = [...new Set(myP.map(v => v.hp))].length; document.getElementById('e-target-summary').innerText = `Target Assigned: ${myA.length} | Done: ${done} | Pending: ${myA.length - done}`; document.getElementById('e-target-body').innerHTML = myP.map(v => `<tr><td>${v.hp}</td><td>${v.cname}</td><td>${v.stat}</td><td>${v.date}</td></tr>`).join(''); };
-    function startGPS() { if(navigator.geolocation) navigator.geolocation.getCurrentPosition(p => { gps = p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5); document.getElementById('gps-status').innerText="✅ GPS Fixed"; document.getElementById('gps-status').style.color="green"; }); }
-    
-    // UI Helpers
-    window.toggleV = () => { const s = document.getElementById('v-stat').value; document.getElementById('v-paid-logic').classList.toggle('hidden', s !== 'Paid'); document.getElementById('v-unpaid-logic').classList.toggle('hidden', s === 'Paid' || s === 'Seized'); document.getElementById('v-seized-logic').classList.toggle('hidden', s !== 'Seized'); };
-    window.toggleL = () => { const t = document.getElementById('v-pay-type').value; document.getElementById('v-pcr-box').classList.toggle('hidden', t !== 'PCR'); document.getElementById('v-lock-box').classList.toggle('hidden', t !== 'Lock Amount'); };
+    window.generateIDCardHTML = (emp) => {
+        const statusHTML = emp.status === 'Inactive' ? `<div class="status-badge status-inactive">❌ INACTIVE (Since: ${emp.inactiveDate || 'N/A'})</div>` : `<div class="status-badge status-active">✅ ACTIVE</div>`;
+        return `
+            <div class="id-card-wrapper">
+                <img src="${window.appLogoBase64}" onerror="this.src='https://via.placeholder.com/300x100?text=Logo+Missing'" alt="Company Logo" class="company-logo-main">
+                <img src="${emp.photo || 'https://via.placeholder.com/130x160?text=No+Photo'}" class="id-photo" alt="Employee Photo">
+                <div class="id-details">
+                    <div><strong>ID No</strong> : <span>${emp.id}</span></div>
+                    <div><strong>Name</strong> : <span>${emp.name}</span></div>
+                    <div><strong>Father</strong> : <span>${emp.father || '---'}</span></div>
+                    <div><strong>Role</strong> : <span>${emp.designation || '---'}</span></div>
+                    <div><strong>Branch</strong> : <span>${emp.branch}</span></div>
+                    <div><strong>Mobile</strong> : <span>${emp.mobile || '---'}</span></div>
+                    <div><strong>Joined</strong> : <span>${emp.joinDate || '---'}</span></div>
+                    <div><strong>Village</strong> : <span>${emp.village || '---'}</span></div>
+                </div>
+                ${statusHTML}
+            </div>
+        `;
+    };
+
+    window.searchIdentity = () => {
+        const val = document.getElementById('i-search-val').value.toLowerCase().trim(); 
+        if(!val) return alert("Enter ID or Name");
+        const emp = window.allEmps.find(e => e.id.toLowerCase() === val || e.name.toLowerCase() === val); 
+        if(!emp) return alert("Employee not found!");
+        document.getElementById('admin-id-card-view').innerHTML = window.generateIDCardHTML(emp); 
+        document.getElementById('i-emp-id').value = emp.id; 
+        document.getElementById('i-emp-status').value = emp.status || 'Active'; 
+        document.getElementById('identity-result-area').classList.remove('hidden');
+    };
+
+    window.updateEmpStatus = () => { 
+        const id = document.getElementById('i-emp-id').value;
+        const newStatus = document.getElementById('i-emp-status').value;
+        const emp = window.allEmps.find(x => x.id === id); 
+        if(emp) { 
+            emp.status = newStatus; 
+            emp.inactiveDate = newStatus === 'Inactive' ? new Date().toISOString().split('T')[0] : ""; 
+            set(ref(db, 'employees/'+id), emp).then(() => { 
+                alert("Status Updated Successfully!"); 
+                window.searchIdentity(); 
+            }); 
+        } 
+    };
+
+    window.renderIDCard = () => {
+        if(window.current && window.current.id !== 'admin') {
+            document.getElementById('my-digital-id-area').innerHTML = window.generateIDCardHTML(window.current);
+        }
+    };
+
+    window.updateEmployeeDashState = () => {
+        if(!window.current || window.current.id === 'admin') return;
+        document.getElementById('my-digital-id-area').innerHTML = window.generateIDCardHTML(window.current);
+        if(window.current.status === 'Inactive') { 
+            document.getElementById('emp-status-warning').innerText = "YOUR ID IS INACTIVE. YOU CANNOT SUBMIT VISITS."; 
+            document.getElementById('nav-e-visit').style.display = 'none'; 
+        } else { 
+            document.getElementById('emp-status-warning').innerText = "ACCOUNT: ACTIVE 🟢"; 
+            document.getElementById('emp-status-warning').style.color = "var(--secondary)"; 
+            document.getElementById('nav-e-visit').style.display = 'flex'; 
+        }
+    };
+
+    window.toggleAssignType = () => {
+        const type = document.getElementById('as-type-sel').value;
+        if(type === 'Regular') { document.getElementById('as-reg-block').classList.remove('hidden'); document.getElementById('as-mat-block').classList.add('hidden'); }
+        else if(type === 'Matured') { document.getElementById('as-reg-block').classList.add('hidden'); document.getElementById('as-mat-block').classList.remove('hidden'); }
+        else { document.getElementById('as-reg-block').classList.remove('hidden'); document.getElementById('as-mat-block').classList.remove('hidden'); }
+    };
+
+    window.assignAccounts = async () => {
+        const eid = document.getElementById('as-emp-sel').value, mo = document.getElementById('as-month-sel').value, type = document.getElementById('as-type-sel').value;
+        if(!eid || !mo) return alert("Select Employee & Month!");
+        let rHPs = [], mHPs = [], rAmt = 0, mAmt = 0;
+        if(type === 'Regular' || type === 'Both') { rHPs = document.getElementById('as-reg-hp').value.split(',').map(x=>x.trim()).filter(x=>x); rAmt = parseFloat(document.getElementById('as-reg-amt').value) || 0; }
+        if(type === 'Matured' || type === 'Both') { mHPs = document.getElementById('as-mat-hp').value.split(',').map(x=>x.trim()).filter(x=>x); mAmt = parseFloat(document.getElementById('as-mat-amt').value) || 0; }
+        const payload = { regularHPs: rHPs, maturedHPs: mHPs, regularTargetAmt: rAmt, maturedTargetAmt: mAmt };
+        const btn = document.getElementById('as-btn'); btn.innerText = "SAVING..."; btn.disabled = true;
+        try { 
+            await set(ref(db, `assignments/${eid}/${mo}`), payload); 
+            alert("Accounts Assigned!"); 
+            document.getElementById('as-reg-hp').value=""; document.getElementById('as-mat-hp').value=""; 
+        } catch(e) { alert(e); } finally { btn.innerText = "ASSIGN ACCOUNTS NOW"; btn.disabled = false; }
+    };
+
+    window.checkHpType = () => {
+        const hp = document.getElementById('v-hp').value.trim();
+        const mo = document.getElementById('emp-dash-month-global').value;
+        const ass = window.getEmpAssignments(window.current.id, mo); 
+        const display = document.getElementById('v-hp-type-display');
+        
+        if(ass.r.includes(hp)) display.innerHTML = `<span style="color:var(--primary);">Acc Type: 🟢 REGULAR ACCOUNT</span>`;
+        else if(ass.m.includes(hp)) display.innerHTML = `<span style="color:#d97706;">Acc Type: 🟠 MATURED ACCOUNT</span>`;
+        else display.innerHTML = ``;
+    };
+
+    window.populateAssignedHPs = () => { 
+        if(!window.current || window.current.id === 'admin') return;
+        const mo = document.getElementById('emp-dash-month-global').value;
+        const ass = window.getEmpAssignments(window.current.id, mo); 
+        document.getElementById('hp-list').innerHTML = [...ass.r, ...ass.m].map(hp => `<option value="${hp}">`).join(''); 
+    };
+
+    window.updateDynamicImages = () => { 
+        const stat = document.getElementById('v-stat').value, pType = document.getElementById('v-pay-type').value, qrVisit = document.getElementById('v-visited-home').value, ppfc = document.getElementById('v-ppfc').value;
+        ['img-receipt-div', 'img-cust-div', 'img-house-div', 'qr-visit-div', 'v-op-to'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        
+        if(stat === 'Not Paid') { 
+            document.getElementById('img-cust-div').classList.remove('hidden'); document.getElementById('img-house-div').classList.remove('hidden'); 
+            document.getElementById('lbl-cust-img').innerText = "Customer Image (Mandatory)";
+            document.getElementById('lbl-house-img').innerText = "House / Asset Image (Mandatory)";
+        }
+        else if(stat === 'Seized') {
+            document.getElementById('img-cust-div').classList.remove('hidden'); document.getElementById('img-house-div').classList.remove('hidden'); 
+            document.getElementById('lbl-cust-img').innerText = "Seized Bike Photo 1 (Mandatory)";
+            document.getElementById('lbl-house-img').innerText = "Seized Bike Photo 2 (Mandatory)";
+        }
+        else if(stat === 'Paid') {
+            document.getElementById('lbl-cust-img').innerText = "Customer Image (Mandatory)";
+            document.getElementById('lbl-house-img').innerText = "House / Asset Image (Mandatory)";
+
+            if(pType === 'PCR') { document.getElementById('lbl-receipt').innerText = "PCR Receipt Image:"; document.getElementById('img-receipt-div').classList.remove('hidden'); document.getElementById('img-cust-div').classList.remove('hidden'); document.getElementById('img-house-div').classList.remove('hidden'); }
+            else if(pType === 'Lock Amount') { document.getElementById('img-cust-div').classList.remove('hidden'); document.getElementById('img-house-div').classList.remove('hidden'); if(ppfc === 'Yes') { document.getElementById('lbl-receipt').innerText = "Receipt Photo:"; document.getElementById('img-receipt-div').classList.remove('hidden'); } }
+            else if(pType === 'Office QR') { document.getElementById('lbl-receipt').innerText = "Payment Proof Image:"; document.getElementById('img-receipt-div').classList.remove('hidden'); document.getElementById('qr-visit-div').classList.remove('hidden'); if(qrVisit === 'Yes') { document.getElementById('img-cust-div').classList.remove('hidden'); document.getElementById('img-house-div').classList.remove('hidden'); } }
+            else if(pType === 'OP') { 
+                document.getElementById('v-op-to').classList.remove('hidden'); 
+                document.getElementById('qr-visit-div').classList.remove('hidden'); 
+                if(qrVisit === 'Yes') { document.getElementById('lbl-receipt').innerText = "OP Receipt Image:"; document.getElementById('img-receipt-div').classList.remove('hidden'); document.getElementById('img-cust-div').classList.remove('hidden'); document.getElementById('img-house-div').classList.remove('hidden'); } 
+            }
+        }
+    };
+
+    window.toggleV = () => { const s = document.getElementById('v-stat').value; document.getElementById('v-paid-logic').classList.toggle('hidden', s !== 'Paid'); document.getElementById('v-unpaid-logic').classList.toggle('hidden', s === 'Paid' || s === 'Seized'); document.getElementById('v-seized-logic').classList.toggle('hidden', s !== 'Seized'); window.updateDynamicImages(); };
+    window.toggleL = () => { const t = document.getElementById('v-pay-type').value; document.getElementById('v-pcr-box').classList.toggle('hidden', t !== 'PCR'); document.getElementById('v-lock-box').classList.toggle('hidden', t !== 'Lock Amount'); window.updateDynamicImages(); };
     window.togglePCRDate = () => { document.getElementById('v-pcr-date').classList.toggle('hidden', document.getElementById('v-pcr-later').value !== 'Yes'); };
-    window.toggleReceipt = () => { document.getElementById('v-receipt-box').classList.toggle('hidden', document.getElementById('v-ppfc').value !== 'Yes'); };
-    
-    window.saveEmployee = () => { 
-        const n=document.getElementById('r-name').value, b=document.getElementById('r-branch').value, p=document.getElementById('r-pass').value, ad=document.getElementById('r-aadhar').value, idx=document.getElementById('edit-idx').value, id_val=document.getElementById('r-init-id').value;
-        if(!n||!b||!p||!ad) return alert("Fill all details!");
-        if(ad.length !== 12) return alert("Aadhar must be 12 digits!");
-        const dup = allEmps.find(x => (x.id === id_val || x.aadhar === ad) && allEmps.indexOf(x).toString() !== idx);
-        if(dup) return alert("ID or Aadhar exists!");
-        if(idx=="-1") { let nid = id_val || (allEmps.length===0?"501":(Math.max(...allEmps.map(x=>parseInt(x.id)))+1).toString()); set(ref(db, 'employees/'+nid), {id:nid, name:n, branch:b, pass:p, aadhar:ad}); }
-        else { set(ref(db, 'employees/'+allEmps[idx].id), {id:allEmps[idx].id, name:n, branch:b, pass:p, aadhar:ad}); document.getElementById('edit-idx').value="-1"; } alert("Saved!");
+
+    window.submitVisit = async () => {
+        if(!window.current || window.current.status === 'Inactive') return alert("You are not allowed to submit data!");
+        const cname = document.getElementById('v-name').value, hp = document.getElementById('v-hp').value.trim(), custMobile = document.getElementById('v-number').value, mo = document.getElementById('emp-dash-month-global').value;
+        if(!cname || !hp) return alert("Customer Name and HP Number are mandatory!");
+        
+        const ass = window.getEmpAssignments(window.current.id, mo);
+        if (!ass.r.includes(hp) && !ass.m.includes(hp)) return alert(`ఈ HP నంబర్ ${mo} నెలకు మీకు అసైన్ చేయబడలేదు!`);
+        
+        let accTypeStr = ass.r.includes(hp) ? 'Regular' : 'Matured';
+        const stat = document.getElementById('v-stat').value, pType = document.getElementById('v-pay-type').value; 
+        let reqCustHouse = false, reqReceipt = false, reqOp = false;
+        
+        if(stat === 'Not Paid') { if(!document.getElementById('v-unr').value.trim()) return alert("Reason is mandatory!"); reqCustHouse = true; } 
+        else if (stat === 'Seized') { reqCustHouse = true; }
+        else if(stat === 'Paid') {
+            if(pType === 'PCR') { reqCustHouse = true; reqReceipt = true; } 
+            else if(pType === 'Office QR') { reqReceipt = true; if(document.getElementById('v-visited-home').value === 'Yes') reqCustHouse = true; } 
+            else if(pType === 'OP') { reqOp = true; if(document.getElementById('v-visited-home').value === 'Yes') { reqCustHouse = true; reqReceipt = true; } } 
+            else if(pType === 'Lock Amount') { reqCustHouse = true; if(document.getElementById('v-ppfc').value === 'Yes') reqReceipt = true; }
+        }
+        
+        let f1 = document.getElementById('img-cust').files[0], f2 = document.getElementById('img-house').files[0], fr = document.getElementById('img-receipt').files[0];
+        if(reqCustHouse && (!f1 || !f2)) return alert("Images are mandatory!"); 
+        if(reqReceipt && !fr) return alert("Receipt/Payment Proof Image is mandatory!"); 
+        if(reqOp && !document.getElementById('v-op-to').value.trim()) return alert("Please specify who you paid to!");
+        
+        if(!confirm("సబ్మిట్ చేయాలా?")) return;
+        const btn = document.getElementById('v-submit-btn'); btn.innerText = "Submitting..."; btn.disabled = true;
+        
+        try {
+            const vData = { 
+                date: new Date().toISOString().split('T')[0], time: new Date().toLocaleTimeString(), 
+                eid: window.current.id, ename: window.current.name, cname: cname, hp: hp, accType: accTypeStr, 
+                custMobile: custMobile || "---", vill: document.getElementById('v-vill').value, stat: stat, 
+                amt: document.getElementById('v-amt').value || 0, 
+                type: pType === 'OP' ? `OP (To: ${document.getElementById('v-op-to').value})` : pType || "---", 
+                pcrDate: document.getElementById('v-pcr-date').value || "---", ppfc: document.getElementById('v-ppfc').value || "No", 
+                unr: document.getElementById('v-unr').value || "---", next: document.getElementById('v-next').value || "---", 
+                seizeTime: document.getElementById('v-seize-time').value || "---", loc: window.gps, 
+                i1: f1 ? await window.compressImage(f1) : "N/A", i2: f2 ? await window.compressImage(f2) : "N/A", ir: fr ? await window.compressImage(fr) : "N/A" 
+            };
+            await push(ref(db, 'visits'), vData);
+            
+            const botToken = "8642256494:AAFSLiYtB6UgxQXXneLGubZs0LeeJ9t7uDQ", chatId = "7860895973"; 
+            let extraMsg = stat === 'Not Paid' ? `\n🚫 *Reason:* ${vData.unr}\n📅 *Next:* ${vData.next}` : stat === 'Paid' ? `\n💳 *Type:* ${vData.type}\n🔖 *PPFC:* ${vData.ppfc}\n📆 *PCR:* ${vData.pcrDate}` : `\n⏱ *Seize:* ${vData.seizeTime}`;
+            const msg = `🔔 *Visit Alert!*\n👤 *Emp:* ${vData.ename}\n🤝 *Cust:* ${vData.cname} (${accTypeStr})\n📄 *HP:* ${vData.hp}\n📊 *Stat:* ${vData.stat}\n💰 *Amt:* ₹${vData.amt}${extraMsg}\n🗺 *Loc:* ${vData.loc}\n⏰ *Time:* ${vData.time}`;
+            await fetch(`https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(msg)}&parse_mode=Markdown`);
+            
+            alert("Success!"); 
+            document.getElementById('v-hp').value=""; document.getElementById('v-name').value=""; document.getElementById('v-amt').value=""; document.getElementById('v-unr').value=""; 
+            window.updateDynamicImages();
+        } catch(e) { 
+            alert("Error: "+e.message); 
+        } finally { 
+            btn.innerText = "✅ SUBMIT VISIT DATA"; btn.disabled = false; 
+        }
     };
 
-    document.getElementById('login-btn').onclick = window.handleLogin;
-    document.getElementById('v-submit-btn').onclick = window.submitVisit;
-    document.getElementById('e-rep-search-btn').onclick = window.renderEmployeeSelfReport;
-    document.getElementById('a-search-btn').onclick = window.renderAdminEmpReport;
-    document.getElementById('b-search-btn').onclick = window.renderBranchReport;
-    document.getElementById('m-search-emps').onclick = window.loadMonthlyEmps;
-    document.getElementById('m-final-btn').onclick = window.renderMonthlyReport;
-    document.getElementById('save-emp-btn').onclick = window.saveEmployee;
-    document.getElementById('as-btn').onclick = () => { const id=document.getElementById('as-emp-sel').value, hps=document.getElementById('as-hp-list').value.split(',').map(x=>x.trim()).filter(x=>x!==""); set(ref(db, 'assignments/'+id), [...new Set(((allAssigns[id]||[]).concat(hps)))]).then(()=>alert("Assigned!")); };
+    window.renderEmpList = () => { document.getElementById('a-reg-list').innerHTML = window.allEmps.map(e => `<tr><td><b>${e.id}</b></td><td><b>${e.name}</b></td><td><b>${e.mobile || '---'}</b></td><td style="color:${e.status==='Inactive'?'var(--danger)':'var(--secondary)'}"><b>${e.status||'Active'}</b></td><td><button onclick="window.editEmp('${e.id}')" style="padding:8px 12px; font-size:12px; margin:0;">Edit</button></td></tr>`).join(''); };
+    window.addBranch = () => { const n = document.getElementById('new-branch-name').value.trim(); if(n && confirm(`Add ${n}?`)) { set(ref(db, 'branches/'+n), {name:n}).then(() => { document.getElementById('new-branch-name').value=""; }); } };
+    window.deleteBranch = (name) => { if(confirm(`Are you sure you want to permanently DELETE the branch: ${name}?`)) { set(ref(db, 'branches/' + name), null).then(() => alert("Branch Deleted Successfully!")); } };
+    
+    window.updateDropdowns = () => { 
+        const opt = '<option value="">Select Branch</option>' + window.allBranches.map(b => `<option value="${b.name}">${b.name}</option>`).join(''); 
+        ['r-branch-select', 'b-search-select', 'm-branch-select', 'as-branch-sel', 'a-rep-branch-sel', 'stat-br-sel', 'att-branch-sel', 'imp-br-sel'].forEach(id => { const el = document.getElementById(id); if(el) el.innerHTML = opt; }); 
+        document.getElementById('branch-display-list').innerHTML = window.allBranches.map(b => `
+            <div style="background:white; border:2px solid #e2e8f0; padding:15px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 6px rgba(0,0,0,0.02);">
+                <span style="font-weight:800; font-size:16px; color:var(--primary);">${b.name}</span>
+                <button onclick="window.deleteBranch('${b.name}')" style="background:var(--danger); color:white; border:none; padding:8px 12px; border-radius:6px; font-weight:700; font-size:12px; cursor:pointer; width:auto; margin:0;">DELETE</button>
+            </div>
+        `).join(''); 
+    };
+
+    window.loadAssignEmps = () => { const b = document.getElementById('as-branch-sel').value; document.getElementById('as-emp-sel').innerHTML = '<option value="">Select Employee</option>' + window.allEmps.filter(e => e.branch === b).map(e => `<option value="${e.id}">${e.name}</option>`).join(''); };
+    window.loadSearchEmps = () => { const b = document.getElementById('a-rep-branch-sel').value; document.getElementById('a-rep-emp-sel').innerHTML = '<option value="">All Employees</option>' + window.allEmps.filter(e => e.branch === b).map(e => `<option value="${e.id}">${e.name}</option>`).join(''); };
+    window.loadMonthlyEmps = () => { const b = document.getElementById('m-branch-select').value; document.getElementById('m-emp-sel').innerHTML = '<option value="">Select Employee</option>' + window.allEmps.filter(e => e.branch === b).map(e => `<option value="${e.id}">${e.name}</option>`).join(''); };
+    window.loadStatEmps = () => { const b = document.getElementById('stat-br-sel').value; document.getElementById('stat-em-sel').innerHTML = '<option value="">Select Employee</option>' + window.allEmps.filter(e => e.branch === b).map(e => `<option value="${e.id}">${e.name}</option>`).join(''); };
+
+    window.renderAdminEmpReport = () => { 
+        const b = document.getElementById('a-rep-branch-sel').value, eid = document.getElementById('a-rep-emp-sel').value, mo = document.getElementById('a-rep-month').value; 
+        let data = window.allVisits; 
+        if(b) { const ids = window.allEmps.filter(e => e.branch === b).map(e => e.id); data = data.filter(v => ids.includes(v.eid)); } 
+        if(eid) data = data.filter(v => v.eid === eid); 
+        if(mo) data = data.filter(v => v.date.startsWith(mo)); 
+        document.getElementById('a-emp-rep-body').innerHTML = data.map(v => `<tr><td><b>${v.date}</b><br><small style="color:var(--text-light);">${v.time}</small></td><td><b>${v.cname}</b><br><b style="color:var(--primary); font-size:16px;">${v.hp}</b><br><span style="color:#d97706; font-weight:800; font-size:12px;">[${v.accType||'REGULAR'}]</span></td><td><b style="color:var(--secondary); font-size:16px;">₹${v.amt}</b><br><b style="color:${v.stat==='Paid'?'var(--secondary)':'var(--danger)'};">${v.stat}</b></td><td>${v.stat==='Paid'?`<b style="color:var(--text-dark);">Type:</b> ${v.type}<br><b style="color:var(--text-dark);">PPFC:</b> ${v.ppfc}`:`<b style="color:var(--danger);">Reason:</b> ${v.unr}<br><b style="color:var(--text-dark);">Next:</b> ${v.next}`}</td><td><small style="font-weight:600;">${v.loc}</small></td><td>${v.i1!=='N/A'?`<img src="${v.i1}" class="img-preview" onclick="window.open(this.src)">`:''}${v.i2!=='N/A'?`<img src="${v.i2}" class="img-preview" onclick="window.open(this.src)">`:''}${v.ir!=='N/A'?`<br><img src="${v.ir}" class="img-preview" onclick="window.open(this.src)">`:''}</td></tr>`).join(''); 
+    };
+
+    window.renderBranchReport = () => { 
+        const b = document.getElementById('b-search-select').value, mo = document.getElementById('b-month-val').value; 
+        if(!b || !mo) return alert("Select Branch & Month!"); 
+        const emps = window.allEmps.filter(e => e.branch === b); 
+        let h = `<table class="report-table"><thead><tr><th>Name</th><th>Target</th><th>Done</th><th>Collected</th><th>%</th></tr></thead><tbody>`, tot = 0; 
+        emps.forEach(e => { 
+            const ass = window.getEmpAssignments(e.id, mo);
+            const t = ass.r.length + ass.m.length; 
+            const v = window.allVisits.filter(v => v.eid === e.id && v.date.startsWith(mo) && (v.stat === 'Paid' || v.stat === 'Seized')); 
+            const d = [...new Set(v.map(x => x.hp))].length, a = v.reduce((s, x) => s + parseFloat(x.amt || 0), 0); 
+            tot += a; 
+            h += `<tr><td><b style="font-size:15px;">${e.name}</b></td><td><b style="font-size:16px;">${t}</b></td><td><b style="color:var(--secondary); font-size:16px;">${d}</b></td><td><b style="color:var(--primary); font-size:16px;">₹${a}</b></td><td><b style="font-size:16px; color:${t>0 && (d/t)*100>=100 ? 'var(--secondary)' : 'var(--danger)'};">${t>0?((d/t)*100).toFixed(1):0}%</b></td></tr>`; 
+        }); 
+        document.getElementById('b-results').innerHTML = h + `</tbody></table><div class="summary-box" style="font-size:22px;">TOTAL COLLECTION: <span style="color:var(--secondary);">₹${tot}</span></div>`; 
+    };
+
+    window.checkVisitStatus = () => { 
+        const id = document.getElementById('stat-em-sel').value, mo = document.getElementById('stat-month-val').value; 
+        if(!id || !mo) return alert("Select Employee & Month!"); 
+        const ass = window.getEmpAssignments(id, mo); 
+        const assignedHPs = [...ass.r, ...ass.m]; 
+        const visits = window.allVisits.filter(v => v.eid === id && v.date.startsWith(mo)); 
+        let html = "", count = 0; 
+        assignedHPs.forEach(hp => { 
+            const v = visits.find(x => x.hp == hp); 
+            if(v) { count++; html += `<tr><td><b style="font-size:16px;">${hp}</b></td><td><b>${v.cname}</b></td><td style="color:var(--secondary); font-weight:800;">✅ VISITED</td><td><b>${v.date}</b></td></tr>`; }
+            else { html += `<tr><td><b style="font-size:16px;">${hp}</b></td><td>---</td><td style="color:var(--danger); font-weight:800;">🔴 PENDING</td><td>---</td></tr>`; } 
+        }); 
+        document.getElementById('stat-table-body').innerHTML = html; 
+        document.getElementById('stat-summary-box').innerText = `Total Assigned: ${assignedHPs.length} | Visited: ${count} | Pending: ${assignedHPs.length - count}`; 
+        document.getElementById('stat-summary-box').classList.remove('hidden'); 
+    };
+
+    window.renderMonthlyReport = () => { 
+        const id = document.getElementById('m-emp-sel').value, mo = document.getElementById('m-mo-input').value; 
+        const data = window.allVisits.filter(v => v.eid === id && v.date.startsWith(mo)); 
+        const ass = window.getEmpAssignments(id, mo); 
+        const t = ass.r.length + ass.m.length;
+        const d = [...new Set(data.filter(v => v.stat === 'Paid' || v.stat === 'Seized').map(x => x.hp))].length; 
+        document.getElementById('m-summary').innerHTML = `Target: ${t} | Done: ${d} | Pending: ${t-d}`; 
+        document.getElementById('m-summary').classList.remove('hidden'); 
+        document.getElementById('m-table-body').innerHTML = data.map(v => `<tr><td><b>${v.date}</b><br><small style="color:var(--text-light);">${v.time}</small></td><td><b>${v.cname}</b><br><b style="font-size:16px;">${v.hp}</b><br><span style="color:#d97706; font-weight:800; font-size:12px;">[${v.accType||'REGULAR'}]</span></td><td><b style="color:${v.stat==='Paid'?'var(--secondary)':'var(--danger)'};">${v.stat}</b></td><td>${v.stat==='Not Paid'?`<b style="color:var(--danger);">Reason:</b> ${v.unr}`:`<b style="color:var(--text-dark);">${v.type}</b><br><b style="color:var(--secondary); font-size:16px;">₹${v.amt}</b>`}</td><td>${v.ir!=='N/A'?`<img src="${v.ir}" class="img-preview" onclick="window.open(this.src)">`:'---'}</td></tr>`).join(''); 
+    };
+
+    window.renderAttendance = () => { 
+        const b = document.getElementById('att-branch-sel').value, mo = document.getElementById('att-month').value; 
+        if(!b || !mo) return alert("Select Branch and Month!"); 
+        const emps = window.allEmps.filter(e => e.branch === b); 
+        document.getElementById('att-body').innerHTML = emps.map(e => { 
+            const visits = window.allVisits.filter(v => v.eid === e.id && v.date.startsWith(mo)); 
+            const d = [...new Set(visits.map(v => v.date))].length; 
+            return `<tr><td><b>${e.name}</b></td><td><b>${e.id}</b></td><td><b>${e.branch}</b></td><td><b style="color:var(--secondary); font-size:16px;">${d} Days</b></td></tr>`; 
+        }).join(''); 
+    };
+
+    window.renderEmployeeSelfReport = () => { 
+        const mo = document.getElementById('e-rep-month').value; 
+        if(!mo) return alert("Select Month!"); 
+        const my = window.allVisits.filter(v => v.eid === window.current.id && v.date.startsWith(mo)); 
+        document.getElementById('e-report-body').innerHTML = my.map(v => `<tr><td><b>${v.date}</b><br><small style="color:var(--text-light);">${v.time}</small></td><td><b>${v.cname}</b><br><b style="font-size:16px;">${v.hp}</b><br><span style="color:#d97706; font-weight:800; font-size:12px;">[${v.accType||'REGULAR'}]</span></td><td><b style="color:${v.stat==='Paid'?'var(--secondary)':'var(--danger)'};">${v.stat}</b><br><b style="color:var(--primary); font-size:16px;">₹${v.amt}</b></td><td>${v.stat==='Paid'?`<b style="color:var(--text-dark);">Type:</b> ${v.type}`:`<b style="color:var(--danger);">Reason:</b> ${v.unr}`}</td><td>${v.i1!=='N/A'?`<img src="${v.i1}" class="img-preview" onclick="window.open(this.src)">`:''}${v.i2!=='N/A'?`<img src="${v.i2}" class="img-preview" onclick="window.open(this.src)">`:''}${v.ir!=='N/A'?`<br><img src="${v.ir}" class="img-preview" onclick="window.open(this.src)">`:''}</td></tr>`).join(''); 
+    };
+
+    window.renderTarget = () => { 
+        let mo = document.getElementById('emp-dash-month-global').value; 
+        const ass = window.getEmpAssignments(window.current.id, mo);
+        const myP = window.allVisits.filter(v => v.eid === window.current.id && (v.stat === 'Paid' || v.stat === 'Seized') && v.date.startsWith(mo));
+        
+        const dReg = [...new Set(myP.filter(v=>ass.r.includes(v.hp)).map(v=>v.hp))].length; 
+        const dMat = [...new Set(myP.filter(v=>ass.m.includes(v.hp)).map(v=>v.hp))].length;
+        
+        document.getElementById('e-target-summary').innerHTML = `
+            <div style="color:var(--primary);">🟢 REGULAR: Assign <span style="color:var(--text-dark);">${ass.r.length}</span> | Done <span style="color:var(--secondary);">${dReg}</span> | Pend <span style="color:var(--danger);">${ass.r.length-dReg}</span></div>
+            <div style="color:#d97706; margin-top:10px;">🟠 MATURED: Assign <span style="color:var(--text-dark);">${ass.m.length}</span> | Done <span style="color:var(--secondary);">${dMat}</span> | Pend <span style="color:var(--danger);">${ass.m.length-dMat}</span></div>
+        `; 
+        document.getElementById('e-target-body').innerHTML = myP.map(v => `<tr><td><b style="font-size:16px;">${v.hp}</b></td><td><b style="color:${v.accType==='Regular'?'var(--primary)':'#d97706'}">${v.accType||'---'}</b></td><td><b>${v.cname}</b></td><td><b style="color:var(--secondary);">${v.stat}</b></td><td><b>${v.date}</b></td></tr>`).join(''); 
+    };
+
+    window.renderReminders = () => {
+        let d = document.getElementById('rem-date').value; 
+        if (!d) { d = new Date().toISOString().split('T')[0]; document.getElementById('rem-date').value = d; }
+        
+        const rems = window.allVisits.filter(v => v.eid === window.current.id && v.stat === 'Not Paid' && v.next === d);
+        if (rems.length === 0) { 
+            document.getElementById('rem-table-body').innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--danger); font-weight:800; font-size:16px;">NO REMINDERS FOR ${d}</td></tr>`; 
+        } else { 
+            document.getElementById('rem-table-body').innerHTML = rems.map(v => `<tr><td style="font-size:16px;"><b>${v.hp}</b></td><td><b>${v.cname}</b></td><td><b>${v.custMobile || '---'}</b></td><td><b style="color:var(--danger);">Reason: ${v.unr}</b><br><small style="color:var(--text-light); font-weight:600;">Visited on: ${v.date}</small></td></tr>`).join(''); 
+        }
+    };
 </script>
 </body>
 </html>
